@@ -1,0 +1,11 @@
+PROJECT DESCRIPTION (43 words)
+SpendLens is a web and installable AI advisor that ingests large company spend files, computes cost and carbon KPIs, flags unusual spend with transparent formulas, compares two alternative actions side by side, and drafts recommendations with a 30-60-90 day roadmap that people approve.
+
+PROBLEM / OPPORTUNITY STATEMENT (42 words)
+Companies lose money and miss carbon targets because spend data is large, messy and scattered. In the Northwind sample, 23 issues put $1,673,670 at risk alongside 31,359 tonnes CO₂e. Finance and sustainability teams need one trustworthy view turning raw data into decisions.
+
+AI TOOLS USED (43 words)
+Claude Sonnet 4.5 (via Emergent LLM key) explains anomalies, answers plain-English questions grounded in computed figures, and drafts business cases and roadmaps. Deterministic Python and MongoDB analytics calculate every number; humans approve, edit or reject each AI draft, with a full audit log.
+
+OUTCOMES AND BENEFITS (34 words)
+Identified $1,673,670 in recoverable spend and 475 tonnes CO₂e reduction opportunities across 50,030 transactions in seconds. Teams get faster spend reviews, transparent scenario comparisons, tracked savings delivery, and board-ready PDF, PowerPoint and Excel outputs.

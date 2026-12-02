@@ -1,0 +1,24 @@
+type,severity,title,amount_at_stake,co2e_kg,formula
+vendor_spike,critical,AWS spend spiked 86% in 2026-10,356799.71,89199.93,Spike % = (Spend[latest] − avg(Spend[latest−3..latest−1])) ÷ avg × 100; flag if > 25%
+policy_breach,critical,"182 travel expenses above the $5,000 policy limit",356420.5,129403.24,"At stake = Σ (expense − $5,000) for travel expenses over the limit"
+policy_breach,critical,944 short-haul flights (< 600 km) where rail is viable,215228.41,42144.43,At stake = Σ short-haul air spend × 45% rail fare saving; CO₂ avoided = air kg × (1 − 0.035 ÷ 0.158)
+unused_seats,critical,Salesforce: 95 of 220 seats unused (57% utilised),188100.0,15048.0,Annual waste = (seats purchased − seats used) × (monthly bill ÷ seats purchased) × 12; flag if utilisation < 80%
+vendor_spike,critical,Google Ads spend spiked 35% in 2026-10,101254.39,12150.54,Spike % = (Spend[latest] − avg(Spend[latest−3..latest−1])) ÷ avg × 100; flag if > 25%
+unused_seats,critical,Zoom: 488 of 900 seats unused (46% utilised),87840.0,7027.2,Annual waste = (seats purchased − seats used) × (monthly bill ÷ seats purchased) × 12; flag if utilisation < 80%
+unused_seats,critical,Adobe Creative Cloud: 86 of 150 seats unused (43% utilised),87720.0,7017.6,Annual waste = (seats purchased − seats used) × (monthly bill ÷ seats purchased) × 12; flag if utilisation < 80%
+vendor_spike,high,Dell Technologies spend spiked 32% in 2026-10,53022.25,23860.01,Spike % = (Spend[latest] − avg(Spend[latest−3..latest−1])) ÷ avg × 100; flag if > 25%
+duplicate_payment,high,8 duplicate payment(s) to Accenture,37282.9,3728.27,Duplicate = same vendor + invoice no. + amount paid more than once; at stake = Σ amount × (count − 1)
+vendor_spike,high,Pacific Gas & Electric spend spiked 43% in 2026-10,33771.16,77746.92,Spike % = (Spend[latest] − avg(Spend[latest−3..latest−1])) ÷ avg × 100; flag if > 25%
+unused_seats,high,Figma: 49 of 80 seats unused (39% utilised),26460.0,2116.8,Annual waste = (seats purchased − seats used) × (monthly bill ÷ seats purchased) × 12; flag if utilisation < 80%
+duplicate_payment,high,3 duplicate payment(s) to Apple,20778.9,9350.51,Duplicate = same vendor + invoice no. + amount paid more than once; at stake = Σ amount × (count − 1)
+vendor_spike,medium,DHL spend spiked 36% in 2026-10,17588.97,14950.62,Spike % = (Spend[latest] − avg(Spend[latest−3..latest−1])) ÷ avg × 100; flag if > 25%
+duplicate_payment,medium,4 duplicate payment(s) to Deloitte,15628.87,1562.89,Duplicate = same vendor + invoice no. + amount paid more than once; at stake = Σ amount × (count − 1)
+vendor_spike,medium,Aramark spend spiked 49% in 2026-10,13689.52,2737.91,Spike % = (Spend[latest] − avg(Spend[latest−3..latest−1])) ÷ avg × 100; flag if > 25%
+duplicate_payment,medium,7 duplicate payment(s) to Lenovo,12595.47,5667.97,Duplicate = same vendor + invoice no. + amount paid more than once; at stake = Σ amount × (count − 1)
+duplicate_payment,medium,6 duplicate payment(s) to CBRE,11044.48,2208.9,Duplicate = same vendor + invoice no. + amount paid more than once; at stake = Σ amount × (count − 1)
+vendor_spike,medium,Shell Fleet Fuel spend spiked 31% in 2026-10,10892.1,22873.41,Spike % = (Spend[latest] − avg(Spend[latest−3..latest−1])) ÷ avg × 100; flag if > 25%
+vendor_spike,medium,Okta spend spiked 34% in 2026-10,8764.82,701.17,Spike % = (Spend[latest] − avg(Spend[latest−3..latest−1])) ÷ avg × 100; flag if > 25%
+duplicate_payment,medium,3 duplicate payment(s) to Dell Technologies,8141.57,3663.71,Duplicate = same vendor + invoice no. + amount paid more than once; at stake = Σ amount × (count − 1)
+duplicate_payment,medium,4 duplicate payment(s) to Office Depot,5267.4,1053.49,Duplicate = same vendor + invoice no. + amount paid more than once; at stake = Σ amount × (count − 1)
+duplicate_payment,low,2 duplicate payment(s) to Aramark,3054.33,610.87,Duplicate = same vendor + invoice no. + amount paid more than once; at stake = Σ amount × (count − 1)
+duplicate_payment,low,1 duplicate payment(s) to ISS Facility Services,2324.16,464.83,Duplicate = same vendor + invoice no. + amount paid more than once; at stake = Σ amount × (count − 1)

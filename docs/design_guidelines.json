@@ -1,0 +1,280 @@
+{
+  "theme": "dark",
+  "app_name": "SpendLens",
+  "archetype": "ARCHETYPE 1: ORGANIC & EARTHY (Deep Obsidian + Emerald & Sand)",
+  "design_tone": "Presentation-grade, high-density executive intelligence for financial governance and ESG sustainability. Precision typography, crisp 1px borders, subtle data glow, zero AI slop.",
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#0B0F12",
+        "on_bg": "#F0F4F8",
+        "on_bg_muted": "#8A9BA8",
+        "roles": {
+          "border": "#1A232C",
+          "link": "#38D39F",
+          "error": "#F87171",
+          "warning": "#FBBF24",
+          "success": "#34D399"
+        }
+      },
+      {
+        "name": "sidebar",
+        "kind": "solid",
+        "bg": "#080C0E",
+        "on_bg": "#E2E8F0",
+        "on_bg_muted": "#718096",
+        "roles": {
+          "border": "#151D24",
+          "active_bg": "#121A21",
+          "active_text": "#38D39F"
+        }
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#10171D",
+        "on_bg": "#F1F5F9",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "border": "#1E2A35",
+          "hover_bg": "#141E26",
+          "highlight": "#1A2E26"
+        }
+      },
+      {
+        "name": "panel_elevated",
+        "kind": "solid",
+        "bg": "#162028",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "border": "#243442"
+        }
+      },
+      {
+        "name": "kpi_card_spend",
+        "kind": "solid",
+        "bg": "#111820",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "accent_metric": "#60A5FA",
+          "border": "#1E293B"
+        }
+      },
+      {
+        "name": "kpi_card_carbon",
+        "kind": "solid",
+        "bg": "#0D1E18",
+        "on_bg": "#F0FDF4",
+        "on_bg_muted": "#86EFAC",
+        "roles": {
+          "accent_metric": "#34D399",
+          "border": "#153E2E"
+        }
+      },
+      {
+        "name": "badge_ai_drafted",
+        "kind": "solid",
+        "bg": "#1E1B4B",
+        "on_bg": "#C7D2FE",
+        "on_bg_muted": "#A5B4FC"
+      },
+      {
+        "name": "badge_human_approved",
+        "kind": "solid",
+        "bg": "#064E3B",
+        "on_bg": "#A7F3D0",
+        "on_bg_muted": "#6EE7B7"
+      },
+      {
+        "name": "anomaly_high",
+        "kind": "solid",
+        "bg": "#2D1214",
+        "on_bg": "#FECACA",
+        "on_bg_muted": "#F87171"
+      },
+      {
+        "name": "modal_overlay",
+        "kind": "glass",
+        "contrast_against": "#080C0E",
+        "guarantee": "backdrop-blur-xl bg-black/75",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "border": "#1E2A35"
+        }
+      }
+    ],
+    "accent": "#10B981",
+    "on_accent": "#022C22",
+    "accent_secondary": "#3B82F6",
+    "on_accent_secondary": "#0F172A",
+    "chart_palette": {
+      "spend_primary": "#38BDF8",
+      "spend_secondary": "#818CF8",
+      "carbon_emerald": "#34D399",
+      "carbon_moss": "#A3E635",
+      "anomaly_amber": "#FBBF24",
+      "anomaly_coral": "#F87171",
+      "neutral_grid": "#1E293B"
+    }
+  },
+  "typography": {
+    "font_heading": "'Manrope Variable', -apple-system, BlinkMacSystemFont, sans-serif",
+    "font_body": "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+    "font_mono": "'JetBrains Mono Variable', monospace",
+    "import_statements": [
+      "@import \"@fontsource-variable/manrope\";",
+      "@import \"@fontsource/ibm-plex-sans\";",
+      "@import \"@fontsource-variable/jetbrains-mono\";"
+    ],
+    "scale_px": {
+      "display": 48,
+      "h1": 36,
+      "h2": 28,
+      "h3": 20,
+      "h4": 16,
+      "body": 14,
+      "caption": 12,
+      "mono_metric": 32
+    },
+    "rules": {
+      "heading_tracking": "tracking-tight",
+      "label_tracking": "tracking-[0.15em] uppercase font-semibold text-xs",
+      "body_line_height": "leading-relaxed"
+    }
+  },
+  "entry_surfaces": {
+    "/": "dark enterprise analytics shell — left collapsible icon-label sidebar, global filter bar at top, high-density KPI quadrant above responsive dual-axis spend/carbon trends and interactive widgets"
+  },
+  "layout_and_navigation": {
+    "structure": "Fixed left sidebar (width 260px desktop, collapsed icon rail 68px on compact viewports) + sticky top control bar (dataset version badge, global date picker, department/vendor multi-filters, quick export triggers, notifications) + scrollable main canvas with data-testid on every interactive region.",
+    "sidebar_items": [
+      {"label": "Executive Dashboard", "icon": "LayoutDashboard", "path": "/", "data_testid": "nav-dashboard"},
+      {"label": "Transactions Explorer", "icon": "Table", "path": "/transactions", "data_testid": "nav-transactions"},
+      {"label": "Anomaly Radar", "icon": "AlertTriangle", "path": "/anomalies", "data_testid": "nav-anomalies"},
+      {"label": "Scenario Simulator", "icon": "Sliders", "path": "/scenarios", "data_testid": "nav-scenarios"},
+      {"label": "Advisor Chat", "icon": "Bot", "path": "/advisor", "data_testid": "nav-advisor"},
+      {"label": "Decisions & Actions", "icon": "CheckSquare", "path": "/decisions", "data_testid": "nav-decisions"},
+      {"label": "Data Upload & Ingest", "icon": "UploadCloud", "path": "/upload", "data_testid": "nav-upload"},
+      {"label": "Executive Exports", "icon": "FileDown", "path": "/exports", "data_testid": "nav-exports"},
+      {"label": "Capstone Submission Pack", "icon": "Award", "path": "/capstone", "data_testid": "nav-capstone"}
+    ]
+  },
+  "component_guidelines": {
+    "kpi_cards": {
+      "style": "Rectangular panel with 1px border (#1E2A35), subtle ambient top border highlight, dense layout: primary metric in JetBrains Mono 28px/32px, MoM delta pill badge (green/red), micro sparkline, and carbon intensity footnote ($/tCO2e).",
+      "required_kpis": [
+        "Total Net Spend (with MoM delta %)",
+        "Total Scope 3 Carbon (kg CO2e + tCO2e)",
+        "Carbon Intensity ($ per kg CO2e / kg CO2e per $1k)",
+        "Active Anomalies / High-Risk Leakage ($ at stake)",
+        "Approved Savings Realization ($ Target vs $ Achieved)"
+      ]
+    },
+    "charts": {
+      "library": "recharts",
+      "rules": "Dark background (#10171D), zero default glow/clutter. Use CartesianGrid stroke='#1E293B' strokeDasharray='3 3'. Tooltips must use custom styled dark card with backdrop blur and high-contrast typography. ResponsiveContainer with min-height 280px.",
+      "chart_types": [
+        "Monthly Spend vs Carbon dual-axis bar & line chart",
+        "Category Treemap / Donut Breakdown",
+        "Vendor Pareto curve with cumulative spend %",
+        "Scope 1, 2, 3 carbon footprint breakdown"
+      ]
+    },
+    "transactions_table": {
+      "style": "Server-paginated data grid with sticky header, quick search, column sort indicators, category badges, CO2e tag, and anomaly flag indicator. Row expansion reveals audit details.",
+      "test_ids": {
+        "table": "transactions-data-table",
+        "search_input": "transactions-search-input",
+        "filter_category": "transactions-filter-category",
+        "pagination_next": "transactions-pagination-next",
+        "pagination_prev": "transactions-pagination-prev"
+      }
+    },
+    "anomaly_detector": {
+      "style": "Grid of anomaly cards ranked by severity (CRITICAL, HIGH, MEDIUM). Each card explicitly displays: [1] Mathematical Formula used, [2] Total $ at Stake, [3] Carbon Footprint implication, [4] AI Grounded Root-Cause Explanation, [5] Action button 'Send to Recommendations' with testid.",
+      "anomaly_types": [
+        "Vendor Spikes (>25% surge over 90-day moving average)",
+        "Duplicate Invoice / Payment Hashes",
+        "Unused & Orphaned SaaS Licenses ($/seat/month zero-usage)",
+        "Air Travel vs Rail Policy Breaches (Excess Scope 3 emissions)"
+      ]
+    },
+    "scenario_comparison": {
+      "style": "Interactive dual-column or split simulator. Left: Baseline (Status Quo). Right: Proposed Initiative with interactive sliders (e.g., Cloud optimization %, SaaS consolidation %, Travel carbon tax rate, Green vendor switching %). Real-time recalculation of [Annualized $ Savings, Carbon kg reduction, Payback period in months, Best/Expected/Worst case sensitivity bounds, and Operational risk matrix].",
+      "test_ids": {
+        "slider_cloud": "scenario-slider-cloud-optimization",
+        "slider_travel": "scenario-slider-travel-policy",
+        "slider_saas": "scenario-slider-saas-rationalization",
+        "btn_export_scenario": "scenario-export-comparison-btn",
+        "btn_commit_initiative": "scenario-commit-to-decisions-btn"
+      }
+    },
+    "advisor_chat": {
+      "style": "Executive Copilot drawer/page with predefined prompt chips ('Explain SaaS leakage', 'Draft board pitch for Q3 emissions target', 'Find top 5 carbon-heavy vendors'). Streaming response simulation with grounded citations referencing dataset row IDs, dollar amounts, and formula breakdown.",
+      "test_ids": {
+        "chat_input": "advisor-chat-input",
+        "send_btn": "advisor-chat-send-btn",
+        "prompt_chip": "advisor-prompt-chip",
+        "response_box": "advisor-response-container"
+      }
+    },
+    "decisions_audit_and_tracker": {
+      "style": "Workflow board (Planned -> In Progress -> Realized) + Audit Log table. Cards feature 'AI-Drafted' vs 'Human-Approved' badge, editor signature, timestamp, and Target $ vs Realized $ progress bar.",
+      "test_ids": {
+        "btn_approve": "decision-approve-btn",
+        "btn_edit": "decision-edit-btn",
+        "btn_reject": "decision-reject-btn",
+        "stage_column": "decision-kanban-stage"
+      }
+    },
+    "data_upload_and_versions": {
+      "style": "Drag-and-drop zone supporting CSV/Excel files (with 100k+ row sample generator or upload). Real-time progress bar (Validating headers -> Ingesting rows -> Recalculating Scope 3 emissions -> Running anomaly heuristics). Dataset version switcher dropdown with timestamp, record count, and spend total.",
+      "test_ids": {
+        "dropzone": "data-upload-dropzone",
+        "progress_bar": "data-upload-progress",
+        "version_selector": "dataset-version-selector",
+        "btn_generate_sample": "btn-generate-100k-sample"
+      }
+    },
+    "capstone_submission_pack": {
+      "style": "Structured presentation dossier with 4 text sections (<=50 words each) with one-click copy buttons, downloadable executive overview PDF mock, and direct download for calibrated 100k-row sample dataset.",
+      "sections": [
+        {"title": "1. Problem & Strategic Imperative", "desc": "Enterprise spend opacity and unmonitored Scope 3 carbon supply chain emissions cost organizations millions in financial leakage and ESG non-compliance penalties."},
+        {"title": "2. Solution Architecture & Heuristics", "desc": "SpendLens integrates automated high-volume transaction ingestion, multi-variant anomaly heuristics, dual-axis financial/carbon tracking, and deterministic scenario forecasting."},
+        {"title": "3. Human-in-the-Loop Governance", "desc": "Auditable decision workflows distinguish AI-drafted recommendations from human-approved initiatives, guaranteeing fiduciary accountability and board-grade verification."},
+        {"title": "4. Business & Sustainability ROI", "desc": "Demonstrated 12-18% annualized procurement savings, 22% reduction in Scope 3 travel/cloud carbon intensity, and 90% reduction in audit prep time."}
+      ],
+      "test_ids": {
+        "btn_copy_section_1": "capstone-copy-section-1",
+        "btn_copy_section_2": "capstone-copy-section-2",
+        "btn_copy_section_3": "capstone-copy-section-3",
+        "btn_copy_section_4": "capstone-copy-section-4",
+        "btn_download_pdf": "capstone-download-pdf-btn",
+        "btn_download_dataset": "capstone-download-dataset-btn"
+      }
+    }
+  },
+  "motion": {
+    "rules": "High-performance micro-interactions only. No heavy physics loops. Staggered fade-and-slide up (opacity: 0 -> 1, y: 8 -> 0, duration: 0.25s) for KPI cards and tables. Accordion ease-in-out for anomaly details. Respect prefers-reduced-motion.",
+    "hover_states": "Hover on table rows adds subtle bg-white/[0.02] + border-emerald-500/20. Hover on action buttons uses scale-[1.01] with crisp border illumination."
+  },
+  "accessibility": {
+    "contrast_ratio": "All body and label typography strictly exceeds WCAG AA 4.5:1 against dark obsidian backgrounds.",
+    "keyboard_navigation": "Full tab and focus ring support (focus:ring-2 focus:ring-emerald-400 focus:outline-none).",
+    "screen_readers": "aria-label attributes on all icon-only buttons, modal triggers, and data filters.",
+    "data_testid_standard": "Mandatory data-testid attribute in kebab-case on every button, link, filter dropdown, search input, chart container, and metric summary card."
+  },
+  "instructions_to_main_agent": [
+    "Template is farm-ts (FastAPI + Vite/React 19). The CSS entry point is /app/frontend/src/index.css.",
+    "Use Manrope Variable for headings, IBM Plex Sans for body, and JetBrains Mono for financial figures, codes, and carbon metrics.",
+    "Do NOT use generic Vercel purple or SaaS blue gradients. Anchor the theme in Deep Obsidian (#0B0F12), Muted Slate (#1E2A35), and Vibrant Emerald (#10B981) for sustainability data.",
+    "Ensure the application includes a rich pre-seeded dataset (10,000+ to 100,000+ transaction records representation or fast aggregation) covering departments (Engineering, Marketing, Operations, Facilities, IT), categories (Cloud Infrastructure, SaaS, Travel, Hardware, Professional Services), and Scope 1-3 CO2e factors.",
+    "All navigation routes must be cleanly mounted in App.tsx with default fallback.",
+    "Ensure every key user flow (filtering, anomaly triage, scenario simulation, recommendation approval, PWA manifest, and export generation) works seamlessly with immediate visual and toast feedback via sonner."
+  ]
+}

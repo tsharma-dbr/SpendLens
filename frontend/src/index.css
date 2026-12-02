@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Manrope Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --color-panel: #10171D;
+    --color-panel-2: #162028;
+    --color-rail: #080C0E;
+    --color-line: #1E2A35;
+    --color-emerald-glow: #38D39F;
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+    --animate-rise: rise 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
+    --animate-shimmer: shimmer 1.4s linear infinite;
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+}
+@keyframes shimmer {
+    from { background-position: -400px 0; }
+    to { background-position: 400px 0; }
+}
+
+:root, .dark {
+    --background: #0B0F12;
+    --foreground: #F0F4F8;
+    --card: #10171D;
+    --card-foreground: #F1F5F9;
+    --popover: #162028;
+    --popover-foreground: #F8FAFC;
+    --primary: #10B981;
+    --primary-foreground: #022C22;
+    --secondary: #162028;
+    --secondary-foreground: #E2E8F0;
+    --muted: #1A232C;
+    --muted-foreground: #8A9BA8;
+    --accent: #141E26;
+    --accent-foreground: #F1F5F9;
+    --destructive: #F87171;
+    --border: #1E2A35;
+    --input: #243442;
+    --ring: #34D399;
+    --chart-1: #38BDF8;
+    --chart-2: #34D399;
+    --chart-3: #818CF8;
+    --chart-4: #FBBF24;
+    --chart-5: #F87171;
+    --radius: 0.5rem;
+    --sidebar: #080C0E;
+    --sidebar-foreground: #E2E8F0;
+    --sidebar-primary: #10B981;
+    --sidebar-primary-foreground: #022C22;
+    --sidebar-accent: #121A21;
+    --sidebar-accent-foreground: #38D39F;
+    --sidebar-border: #151D24;
+    --sidebar-ring: #34D399;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    color-scheme: dark;
+    }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .label-caps { @apply text-[11px] font-semibold uppercase tracking-[0.15em] text-muted-foreground; }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .skeleton {
+    background: linear-gradient(90deg, #121A21 0%, #1A2530 50%, #121A21 100%);
+    background-size: 800px 100%;
+    @apply animate-shimmer rounded-md;
+  }
+  .panel { @apply rounded-lg border border-line bg-panel; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

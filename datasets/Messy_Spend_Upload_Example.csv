@@ -1,0 +1,10 @@
+Transaction Date,Supplier,Total Amount,Dept,Memo,Invoice Number
+2025-01-05,AWS,"$12,400.50",Engineering,Compute,INV-1001
+01/07/2025,Delta Air Lines,$850.00,Sales,Flight NYC-BOS,INV-1002
+7 Feb 2025,Office Depot,(120.00),Facilities,Refund,INV-1003
+not a date,Zoom,300,IT,License,INV-1004
+2025-03-01,,500,IT,Blank vendor,INV-1005
+2025-03-02,Some Consulting LLC,abc,Finance,Bad amount,INV-1006
+2025-03-03,Some Consulting LLC,"4,000",Finance,Advisory,INV-1007
+2025-03-03,Some Consulting LLC,"4,000",Finance,Advisory,INV-1007
+2025-04-10,Pacific Gas & Electric,2300,Facilities,Power bill,INV-1008

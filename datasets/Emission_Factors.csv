@@ -1,0 +1,16 @@
+kind,key,kg_co2e_per_unit,unit
+spend,Cloud,0.25,USD
+spend,SaaS,0.08,USD
+spend,Travel,0.45,USD
+spend,Marketing,0.12,USD
+spend,Energy,0.9,USD
+spend,Hardware,0.45,USD
+spend,Professional Services,0.1,USD
+spend,Facilities,0.2,USD
+spend,Logistics,0.85,USD
+spend,Other,0.2,USD
+activity,air_km,0.158,km
+activity,rail_km,0.035,km
+activity,car_km,0.17,km
+activity,grid_kwh,0.385,kwh
+activity,diesel_usd,2.1,usd
