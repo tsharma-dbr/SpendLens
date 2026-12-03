@@ -282,7 +282,20 @@ export interface RoleIn {
   role: string;
 }
 
-// Mirrors backend/models/schemas.py BillingStatus / BillingOrder / BillingVerifyIn / PaymentRecord
+// Mirrors backend/models/schemas.py Gateway / BillingStatus / BillingOrder / BillingVerifyIn /
+// BillingCheckoutIn / BillingCheckout / BillingConfirmIn / PaymentRecord
+export type GatewayId = "razorpay" | "cashfree" | "stripe" | "paypal" | "square";
+
+export interface Gateway {
+  id: GatewayId;
+  name: string;
+  currency: string;
+  price: number;
+  methods: string;
+  configured: boolean;
+  test_mode: boolean;
+}
+
 export interface BillingStatus {
   plan: "free" | "pro" | string;
   is_pro: boolean;
@@ -294,6 +307,25 @@ export interface BillingStatus {
   features: string[];
   payments_configured: boolean;
   test_mode: boolean;
+  gateways: Gateway[];
+}
+
+export interface BillingCheckoutIn {
+  provider: GatewayId;
+  origin_url: string;
+}
+
+export interface BillingCheckout {
+  provider: GatewayId;
+  ref: string;
+  redirect_url: string | null;
+  cashfree_session_id: string | null;
+  cashfree_mode: "sandbox" | "production" | null;
+}
+
+export interface BillingConfirmIn {
+  provider: GatewayId;
+  ref: string;
 }
 
 export interface BillingOrder {
@@ -314,6 +346,7 @@ export interface BillingVerifyIn {
 
 export interface PaymentRecord {
   order_id: string;
+  provider: GatewayId | string;
   amount: number;
   currency: string;
   status: "paid" | "failed" | "created" | string;

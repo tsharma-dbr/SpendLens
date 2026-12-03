@@ -11,11 +11,18 @@ Web app, installable as a standalone desktop/mobile app (PWA). It turns large co
 - Frontend: components/auth/ClerkAuthProvider.tsx (dark Clerk theme), RequireAuth.tsx (registers getToken with lib/api.ts so every call sends Bearer; clears query cache + offline API cache when the person changes). Download links (<a href=/api/exports/...>) are authorised by Clerk's __session cookie.
 - Reviewer name on Decisions defaults to the signed-in person's name (still editable).
 
-## Payments (Razorpay, one-time "SpendLens Pro" ₹3,999 for the whole workspace)
-- Stripe's claimable sandbox is unavailable for India, so Razorpay Standard Checkout is used. Keys: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET (backend env, via the secrets card; NOT yet saved). Optional RAZORPAY_WEBHOOK_SECRET enables POST /api/billing/webhook (payment.captured / order.paid / payment.failed).
-- lib/billing.py holds the price; require_pro (402) guards /advisor/chat, /recommendations/draft, /anomalies/{id}/explain, /exports/report.pdf|deck.pptx|workbook.xlsx. While Razorpay keys are missing, require_pro lets everything through (nothing to buy).
-- Flow: admin clicks Pay on /billing → POST /billing/order (admin, creates Razorpay order + `payments` doc status created) → checkout.js → POST /billing/verify (signature HMAC + server fetch of the payment: order_id, amount, captured/authorized) → mark_paid (idempotent) sets settings{key: plan, value:{plan: pro, unlocked_at, unlocked_by, order_id}}.
-- GET /billing (any signed-in user) → BillingStatus; GET /billing/payments (admin) → history.
+## Payments (SpendLens Pro, one-time, whole workspace): Razorpay, Cashfree, Stripe, PayPal, Square
+- Prices (server-side, lib/billing.py GATEWAYS): ₹3,999 INR on Razorpay + Cashfree; $49 USD on Stripe, PayPal, Square.
+- A gateway is "configured" only when its keys exist: RAZORPAY_KEY_ID/RAZORPAY_KEY_SECRET; CASHFREE_APP_ID/CASHFREE_SECRET_KEY (+CASHFREE_ENV sandbox|production, default sandbox); STRIPE_API_KEY (the owner's own key — the shared platform placeholder `sk_test_emergent` does NOT count; Stripe's claimable sandbox is unavailable for India); PAYPAL_CLIENT_ID/PAYPAL_CLIENT_SECRET (+PAYPAL_MODE sandbox|live, default sandbox); SQUARE_CONNECTION_ID (+optional SQUARE_LOCATION_ID) from the Square connector. None are saved yet.
+- require_pro (402) guards /advisor/chat, /recommendations/draft, /anomalies/{id}/explain, /exports/report.pdf|deck.pptx|workbook.xlsx — only once at least one gateway is configured; until then Pro features stay open.
+- Flows (admin only to start; confirmation always asks the provider):
+  - Razorpay: POST /billing/order → checkout.js modal → POST /billing/verify (HMAC signature + payment fetch: order, amount, captured).
+  - Stripe (emergentintegrations): POST /billing/checkout {provider:"stripe", origin_url} → Stripe page → /billing?provider=stripe&ref={session} → POST /billing/confirm (paid + 4900 usd). Webhook /api/webhook/stripe.
+  - PayPal (Orders v2): checkout → approve page → /billing?provider=paypal&token={order} → confirm captures the order server-side (COMPLETED, USD 49.00).
+  - Cashfree (PG 2023-08-01): checkout returns payment_session_id → Cashfree JS SDK v3 redirect → /billing?provider=cashfree&ref={order} → confirm GET /orders/{id} (PAID, 3999 INR). Webhook /api/billing/webhook/cashfree (HMAC timestamp+body, then re-fetch).
+  - Square (owner's connected account): creates customer + order + invoice (SHARE_MANUALLY) and publishes it → pay page opens in a new tab → "I've paid — check now" → confirm reads invoice status PAID. USD locations only.
+- origin_url must match this app's host. payments docs {order_id(=provider ref), provider, amount(minor), currency, status created|paid|failed, user_id, user_name, method, created_at, paid_at, confirmed_via}. mark_paid is idempotent and sets settings{key: plan}.
+- GET /billing → BillingStatus incl. gateways[] {id,name,currency,price,methods,configured,test_mode}; GET /billing/payments (admin).
 
 ## Seed data
 - On backend startup, if no dataset is `ready`, the app auto-generates **"Northwind Group (sample)"** with 50,000 rows plus ~38 planted duplicates (≈50,030 rows) across 24 months ending last month. Generation is deterministic (seed 42), takes ~10 s, and becomes the active dataset.

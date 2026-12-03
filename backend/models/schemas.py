@@ -312,6 +312,16 @@ class RoleIn(BaseModel):
     role: str
 
 
+class Gateway(BaseModel):
+    id: str  # razorpay | cashfree | stripe | paypal | square
+    name: str
+    currency: str
+    price: float
+    methods: str
+    configured: bool
+    test_mode: bool
+
+
 class BillingStatus(BaseModel):
     plan: str
     is_pro: bool
@@ -323,6 +333,7 @@ class BillingStatus(BaseModel):
     features: list[str]
     payments_configured: bool
     test_mode: bool
+    gateways: list[Gateway] = []
 
 
 class BillingOrder(BaseModel):
@@ -341,8 +352,27 @@ class BillingVerifyIn(BaseModel):
     razorpay_signature: str = Field(max_length=256)
 
 
+class BillingCheckoutIn(BaseModel):
+    provider: Literal["stripe", "paypal", "cashfree", "square", "razorpay"]
+    origin_url: str = Field(max_length=300)
+
+
+class BillingCheckout(BaseModel):
+    provider: str
+    ref: str
+    redirect_url: str | None = None  # Stripe / PayPal / Square hosted page
+    cashfree_session_id: str | None = None
+    cashfree_mode: str | None = None  # sandbox | production
+
+
+class BillingConfirmIn(BaseModel):
+    provider: Literal["stripe", "paypal", "cashfree", "square", "razorpay"]
+    ref: str = Field(max_length=120)
+
+
 class PaymentRecord(BaseModel):
     order_id: str
+    provider: str = "razorpay"
     amount: float
     currency: str
     status: str

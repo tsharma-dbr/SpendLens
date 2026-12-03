@@ -19,7 +19,7 @@ SpendLens is the Topic 6 capstone project. It turns large, messy company spend d
 | Decisions & actions | People approve, edit or reject each AI draft. Approved items move through Planned → In progress → Done and track savings achieved against the target. Every decision is recorded in an audit log. |
 | Executive exports | Management report (PDF), slide deck (PPTX), KPI workbook (XLSX), dataset CSV, and the capstone overview PDF. |
 | Sign-in & roles | Sign in with Google or email and password, through Clerk. Admins and members share one workspace; deleting data and managing people are admin-only. |
-| Plan & billing | **SpendLens Pro** costs ₹3,999, paid once through Razorpay, and unlocks the AI features and executive exports. Until Razorpay keys are set, those features stay open to everyone. |
+| Plan & billing | **SpendLens Pro** is a one-time payment that unlocks the AI features and executive exports for the whole workspace. It costs ₹3,999 through **Razorpay** or **Cashfree**, or $49 through **Stripe**, **PayPal** or **Square**. Every payment is confirmed with the provider itself before Pro is applied. Until a gateway is set up, those features stay open to everyone. |
 | Security | Usage limits per person, protection against harmful formulas in spreadsheet exports, upload size and type limits, and safe database searches. |
 
 ## Repository layout
@@ -50,7 +50,7 @@ FastAPI (backend/server.py)   one api_router mounted at /api
    ├─ routers/advisor.py      AI chat (streamed), AI-drafted recommendations, decisions, actions, audit log
    ├─ routers/exports.py      PDF report, PPTX deck, XLSX workbook, CSV, capstone overview PDF, submission text
    ├─ routers/users.py        /me, admin People & Roles
-   └─ routers/billing.py      Razorpay order → signature + payment verification, webhook
+   └─ routers/billing.py      gateway checkout / confirm (Razorpay, Cashfree, Stripe, PayPal, Square) + webhooks; lib/gateways.py
         │
         ├─ lib/ingest.py      column mapping, cleaning, row errors, batched inserts (100k+ rows)
         ├─ lib/analytics.py   KPIs and anomaly detectors (spikes, duplicates, unused seats, policy breaches)
@@ -78,7 +78,7 @@ cp frontend/.env.example frontend/.env    # optional, contains no secrets
 | `CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | sign-in; every workspace route needs a signed-in person | the app shows "sign-in unavailable"; the API answers 503 |
 | `ADMIN_EMAIL` | the first admin | the first person to sign in becomes admin |
 | `EMERGENT_LLM_KEY` | AI chat, explanations, AI drafts | AI routes answer 503; all numbers still work |
-| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | SpendLens Pro payments | Pro features stay open to everyone |
+| `RAZORPAY_*`, `CASHFREE_*`, `STRIPE_API_KEY`, `PAYPAL_*`, `SQUARE_CONNECTION_ID` | SpendLens Pro payments, one gateway per group | that gateway shows "Not set up"; with none set, Pro features stay open to everyone |
 
 ## Run instructions (verified, see [`docs/TEST_RESULTS.md`](docs/TEST_RESULTS.md))
 Needs: Python 3.11, Node 20+ (verified on Node 24) with yarn 1.22, and MongoDB 7 running locally.
