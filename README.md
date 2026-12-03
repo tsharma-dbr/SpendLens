@@ -31,26 +31,97 @@ screenshots/ web_application/, standalone_desktop_app/, standalone_mobile_app/
 docs/        Product spec, user manual (PDF), capstone presentation (PPTX), app-generated exports,
              security audit summary, build plan, design guidelines, developer template notes
 tests/       Playwright end-to-end setup and the screenshot capture script
+test_reports/ Automated UI test report (iteration_1.json)
 ```
 
-## Environment configuration
-Real keys are **not** in this repository. Copy the example files and fill them in:
+## Architecture
+```
+Browser / installed PWA (React 19 + Vite)
+   │  pages/  →  lib/hooks.ts (TanStack Query)  →  lib/api.ts (typed fetch, adds the Clerk Bearer token)
+   │  relative /api/* requests (the Vite dev server forwards them to :8001)
+   ▼
+FastAPI (backend/server.py)   one api_router mounted at /api
+   ├─ clerk_auth.py           /api/clerk/config, /api/__clerk relay, require_user (token check)
+   ├─ lib/auth.py             current_member (role read from Mongo on every request), require_role("admin")
+   ├─ lib/safety.py           usage limits per person, protection against spreadsheet formulas, upload limits
+   ├─ lib/billing.py          require_pro (402) → Pro-only routes; price kept on the server
+   ├─ routers/datasets.py     upload (background job), versions, active dataset, transactions (pages, search, sort)
+   ├─ routers/analytics.py    dashboard KPIs, anomalies (+ AI explanation), scenarios
+   ├─ routers/advisor.py      AI chat (streamed), AI-drafted recommendations, decisions, actions, audit log
+   ├─ routers/exports.py      PDF report, PPTX deck, XLSX workbook, CSV, capstone overview PDF, submission text
+   ├─ routers/users.py        /me, admin People & Roles
+   └─ routers/billing.py      Razorpay order → signature + payment verification, webhook
+        │
+        ├─ lib/ingest.py      column mapping, cleaning, row errors, batched inserts (100k+ rows)
+        ├─ lib/analytics.py   KPIs and anomaly detectors (spikes, duplicates, unused seats, policy breaches)
+        ├─ lib/scenarios.py   savings, CO₂, payback, best/expected/worst cases
+        ├─ lib/carbon.py      spend- and activity-based emission factors (datasets/Emission_Factors.csv)
+        ├─ lib/datagen.py     the 50,030-row "Northwind Group" synthetic sample (seed 42)
+        ├─ lib/llm.py         Claude wrapper (AI explains figures; it never calculates them)
+        └─ lib/reports.py     PDF, PPTX and XLSX builders
+        ▼
+MongoDB  collections: datasets, transactions, jobs, anomalies, recommendations, decisions, actions,
+                      audit_log, chat_messages, settings, users, payments
+```
+How data moves through the app: an upload is cleaned and stored as a new **dataset version**, then the selected (active) version feeds the dashboard, anomalies and scenarios. AI drafts a recommendation from the calculated figures, a person approves, edits or rejects it, and approved actions are tracked against their savings targets. Exports read the same figures.
+
+The detailed specification (data model, every endpoint, all flows) is in **`docs/PRODUCT_SPEC.md`**.
+
+## Configuration
 ```bash
-cp backend/.env.example backend/.env     # Mongo, Emergent LLM key, Clerk keys, ADMIN_EMAIL, Razorpay keys
-cp frontend/.env.example frontend/.env   # no secrets needed
+cp backend/.env.example backend/.env      # set MONGO_URL, DB_NAME, CORS_ORIGINS (required)
+cp frontend/.env.example frontend/.env    # optional, contains no secrets
 ```
+| Setting | Needed for | If left blank |
+|---|---|---|
+| `MONGO_URL`, `DB_NAME`, `CORS_ORIGINS` | everything | the backend won't start |
+| `CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | sign-in; every workspace route needs a signed-in person | the app shows "sign-in unavailable"; the API answers 503 |
+| `ADMIN_EMAIL` | the first admin | the first person to sign in becomes admin |
+| `EMERGENT_LLM_KEY` | AI chat, explanations, AI drafts | AI routes answer 503; all numbers still work |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | SpendLens Pro payments | Pro features stay open to everyone |
 
-## Run locally
+## Run instructions (verified, see [`docs/TEST_RESULTS.md`](docs/TEST_RESULTS.md))
+Needs: Python 3.11, Node 20+ (verified on Node 24) with yarn 1.22, and MongoDB 7 running locally.
+
+**Backend**
 ```bash
-# Backend (needs MongoDB running)
-cd backend && pip install -r requirements.txt && uvicorn server:app --reload --port 8001
-# Frontend
-cd frontend && yarn install && yarn dev   # http://localhost:3000; Vite sends /api requests to port 8001
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt --extra-index-url https://d33sy5i8bnduwe.cloudfront.net/simple/   # emergentintegrations comes from this index
+cp .env.example .env            # then fill in at least MONGO_URL / DB_NAME / CORS_ORIGINS
+uvicorn server:app --reload --port 8001
+curl http://localhost:8001/api/clerk/config     # → {"enabled":false,...} until the Clerk keys are set
 ```
-On first start, the backend generates the 50,030-row Northwind sample. It's synthetic data, created with a fixed seed of 42, so it's the same every time.
+On first start, the backend builds the **Northwind Group (sample)** dataset (50,030 rows, about 30 s). The same rows are in `datasets/Northwind_Group_sample_50030_rows.csv`, which you can also upload on the Data Upload page.
 
-## Tech & AI tools
-FastAPI, Pydantic v2, MongoDB, pandas, ReportLab, python-pptx and openpyxl on the backend. React 19, TypeScript, TanStack Query, Recharts, Tailwind v4 and shadcn/ui on the frontend. The AI is Claude Sonnet 4.5 (Anthropic), accessed through `emergentintegrations` with the Emergent universal key. Sign-in uses Clerk; payments use Razorpay.
+**Frontend**
+```bash
+cd frontend
+yarn install --frozen-lockfile
+yarn dev            # http://localhost:3000; /api is forwarded to http://localhost:8001
+yarn typecheck      # tsc -b --noEmit
+yarn lint           # oxlint
+yarn build          # production build into frontend/dist
+```
+
+**Tests**
+```bash
+# Backend API tests run against the running backend (BACKEND_URL, default http://localhost:8001).
+# They sign in as an admin: provide a Clerk session token, or create the Clerk test users with
+#   CLERK_TEST_PASSWORD=<choose one> python backend/tests/clerk_tokens.py
+cd backend && SPENDLENS_TEST_TOKEN=<admin session token> pytest tests
+```
+The bundle's `backend/tests/conftest.py` adds this token to every test request. The checks were written before sign-in existed and returned 401 without it.
+
+## Docs
+- [`docs/PRODUCT_SPEC.md`](docs/PRODUCT_SPEC.md): the data model, every endpoint, the main flows, and sign-in and roles
+- [`docs/AI_PROMPTS.md`](docs/AI_PROMPTS.md): the three AI prompts, word for word, and how each is put together
+- [`docs/TEST_RESULTS.md`](docs/TEST_RESULTS.md): install, build and test results
+- [`docs/SECURITY_AUDIT_2026-12-02.md`](docs/SECURITY_AUDIT_2026-12-02.md): the latest security audit
+- `docs/SpendLens_User_Manual.pdf`, `docs/presentation/`, `docs/app_generated_exports/`, and the automated UI test report in `test_reports/`
+
+## Known issue at export time
+The AI model id in `backend/lib/llm.py` (`claude-sonnet-4-5-20250929`) is **no longer served upstream**, so AI explanations and chat currently return 503 "AI advisor unavailable". AI drafts fall back to a draft built from the same facts. All calculations, dashboards, scenarios and exports are unaffected. To fix it, change `MODEL` to a currently served Claude model. It wasn't changed in this bundle because app behaviour was to stay the same.
 
 ## Screenshots
 | | |

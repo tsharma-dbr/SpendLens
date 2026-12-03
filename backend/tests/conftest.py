@@ -45,3 +45,30 @@ async def aclient():
 
 
 # --- app-specific fixtures below this line ---
+
+
+# Every /api route except /api/clerk/config needs a signed-in Clerk session (added after these
+# security checks were first written). Tests run as the admin test user: set SPENDLENS_TEST_TOKEN,
+# or run `CLERK_TEST_PASSWORD=... python backend/tests/clerk_tokens.py` to write .clerk_tokens.json.
+import json as _json
+import pathlib as _pathlib
+
+
+def _test_token() -> str:
+    tok = os.environ.get("SPENDLENS_TEST_TOKEN", "")
+    f = _pathlib.Path(__file__).with_name(".clerk_tokens.json")
+    if not tok and f.exists():
+        tok = _json.loads(f.read_text())["admin"]["token"]
+    return tok
+
+
+_TOKEN = _test_token()
+if _TOKEN:
+    for _cls in (httpx.Client, httpx.AsyncClient):
+        _orig_init = _cls.__init__
+
+        def _init(self, *a, _orig=_orig_init, **kw):
+            kw["headers"] = {"Authorization": f"Bearer {_TOKEN}", **(kw.get("headers") or {})}
+            _orig(self, *a, **kw)
+
+        _cls.__init__ = _init

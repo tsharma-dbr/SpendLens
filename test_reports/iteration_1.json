@@ -1,0 +1,63 @@
+{
+  "iteration": 1,
+  "summary": "6 checks run (1 backend-test-file covers 2 matrix criteria for SEC-001 CSV/XLSX): all passed. Cleaned up: Northwind sample re-activated, all tscheck- datasets deleted.",
+  "passed": 6,
+  "failed": 0,
+  "flaky": 0,
+  "blocked": 0,
+  "test_error": 0,
+  "checks": [
+    {
+      "criterion": "SEC-001: CSV export neutralises formula-injection text",
+      "name": "test_tscheck_formula_injection_export.py::test_csv_export_neutralises_formula_injection",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Uploaded CSV with vendor '@cmd', '=SUM(A1:A2)' and description '-2+3','=1+1'; job reached done; dataset activated; GET /api/exports/dataset.csv returned 200 with cells \"'@cmd\", \"'=SUM(A1:A2)\", \"'-2+3\", \"'=1+1\" (quote-prefixed) while 'Normal Vendor ...' and 'Normal text here' were unchanged."
+    },
+    {
+      "criterion": "SEC-001: XLSX export neutralises formula-injection text",
+      "name": "test_tscheck_formula_injection_export.py::test_xlsx_export_neutralises_formula_injection",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "GET /api/exports/workbook.xlsx (200) opened with openpyxl; sheet 'Top vendors' contained risky vendor cell \"'@cmd\" with cell.data_type == 's' (not 'f')."
+    },
+    {
+      "criterion": "SEC-002: AI endpoints rate-limited per client (shared 'ai' bucket)",
+      "name": "test_tscheck_z_ai_rate_limit.py::test_ai_bucket_rate_limits_after_15_calls_and_is_shared",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Repeated POST /api/anomalies/{id}/explain (cached) returned 200 up to <=15 times then 429 with detail starting 'Too many requests' and a Retry-After header; immediately after, POST /api/advisor/chat and POST /api/recommendations/draft against the same IP also returned 429 with the same detail prefix, confirming the shared bucket."
+    },
+    {
+      "criterion": "SEC-002: ingest rate-limited (6/600s) and concurrency-capped (max 2 queued/running)",
+      "name": "test_tscheck_y_ingest_rate_limit.py (2 tests)",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "test_ingest_concurrency_cap_rejects_third_job: 3 rapid POST /api/datasets/sample while <2 jobs running -> 2x200 + 1x429 detail 'Another import is still processing...'. test_ingest_rate_limit_returns_429_with_retry_after: looped POST /api/datasets/sample, got 200s then a 429 with detail starting 'Too many requests' and a Retry-After header, within 8 attempts (bucket=6/600s)."
+    },
+    {
+      "criterion": "CORS no longer allows credentials",
+      "name": "test_tscheck_cors_no_credentials.py::test_cors_no_allow_credentials_header",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "GET /api/datasets with Origin: https://evil.example -> 200, response headers contained no access-control-allow-credentials: true (header absent)."
+    },
+    {
+      "criterion": "Regression: core app still works",
+      "name": "regression-core-app-works",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Dashboard KPI grid visible; Transactions search 'aws' showed >1000 matches and pagination advanced to 'Page 2 of 54'; Anomaly Radar listed cards; Scenario Simulator showed scenario-result-a-savings and scenario-result-b-savings; Exports page download links for report.pdf, deck.pptx, workbook.xlsx all returned HTTP 200. Verified on localhost:3000 and re-run against the public preview URL (both passed)."
+    }
+  ],
+  "bugs": [],
+  "action_items": [
+    "Not independently tested in this iteration: the '429 shows a toast with a friendly message' sub-clause of the Regression criterion (UI toast on AI 429) was not exercised in the browser check to avoid tripping the shared 'ai' rate-limit bucket mid-regression-run; backend confirms the 429 payload shape (detail starting 'Too many requests', Retry-After header) that the frontend's toast handler would consume. Recommend a follow-up manual/UI check once the ai bucket is idle if strict UI-toast verification is required."
+  ],
+  "retest_needed": false,
+  "notes": [
+    "Backend in-memory rate-limit buckets reset on backend process reload; dev server reloads on test-file edits in /app/backend, which was observed and accounted for while designing the ingest-rate-limit test's attempt counts (intentional per spec_deviations: 'Rate limits are per-process and in memory... intentional for this single-instance app').",
+    "All SEC-002 criteria exercised against localhost backend only (not through preview URL) since these are pure API/security checks with no UI surface, per method guidance.",
+    "Cleanup performed: all tscheck-* datasets created during testing were deleted via DELETE /api/datasets/{id}; Northwind Group (sample) re-activated as active dataset, confirmed via GET /api/datasets after the run."
+  ]
+}
