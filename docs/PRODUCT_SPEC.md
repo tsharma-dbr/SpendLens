@@ -7,8 +7,8 @@ Web app, installable as a standalone desktop/mobile app (PWA). It turns large co
 - Anyone can sign up at /sign-up; everyone who signs in shares the same workspace data. Signed-out visitors are sent to /sign-in (pages/AuthPage.tsx uses Clerk's <SignIn/>/<SignUp/>).
 - Backend: backend/clerk_auth.py (require_user, /api/clerk/config, /api/__clerk prod relay). lib/auth.py: ROLES = [admin, member] (code), each person's role is in the `users` collection {user_id, email, name, role, env, created_at}, read from the DB on every request (current_member).
 - Every datasets/analytics/advisor/exports route needs a signed-in user (router-level Depends(current_member) in server.py). Admin only: DELETE /datasets/{id}, DELETE /advisor/history, GET /users, PATCH /users/{id}/role.
-- First admin: verified email in ADMIN_EMAIL (set to the workspace owner's email). If ADMIN_EMAIL is empty, the first non-test person to sign in becomes admin. Keep at least one admin (409).
-- Frontend: components/auth/ClerkAuthProvider.tsx (dark Clerk theme), RequireAuth.tsx (registers getToken with lib/api.ts so every call sends Bearer; clears query cache + offline API cache when the person changes). Download links (<a href=/api/exports/...>) are authorised by Clerk's __session cookie.
+- First admin: verified email in ADMIN_EMAIL (set to the workspace owner's email). New sign-ins default to Member. Configure the verified owner address before first sign-in. Keep at least one admin (409).
+- Frontend: components/auth/ClerkAuthProvider.tsx (dark Clerk theme), RequireAuth.tsx (registers getToken with lib/api.ts so every call sends Bearer; clears the query cache when the session changes). Download links (<a href=/api/exports/...>) are authorised by Clerk's __session cookie.
 - Reviewer name on Decisions defaults to the signed-in person's name (still editable).
 
 ## Payments (SpendLens Pro, one-time, whole workspace): Razorpay, Cashfree, Stripe, PayPal, Square
@@ -59,11 +59,11 @@ Web app, installable as a standalone desktop/mobile app (PWA). It turns large co
 - In-memory rate limits (lib/safety.py rate_limit), keyed by the signed-in user id (not a spoofable IP header): AI routes (/advisor/chat, /recommendations/draft, /anomalies/{id}/explain) share 15 calls per 60 s; ingest (/datasets/upload, /datasets/sample) allows 6 per 600 s. Over the limit → 429 with a friendly detail and a Retry-After header.
 - At most 2 ingest jobs can be queued or running at once (else 429 "Another import is still processing").
 - CORS: allow_credentials=False; same-origin app, API auth is a Bearer token (or Clerk's same-site cookie for downloads).
-- Service worker never caches /api/clerk, /api/__clerk, /api/me, /api/users or /sign-* pages.
+- The service worker caches only public static assets and never stores workspace API responses.
 
 ## Submission pack
-- `frontend/public/downloads/SpendLens_Submission_Pack.zip` (built from /tmp/pack scripts, also included in the zip under 07_Technical_Docs). The Capstone page has a "Full submission pack (ZIP)" button; the service worker skips /downloads/.
+- The Capstone page downloads the archive from /api/capstone/submission.zip after sign-in. Configure SPENDLENS_SUBMISSION_ZIP with its path outside the public web root.
 
 ## Notes
 - If the AI fails, drafts fall back to a deterministic template (`ai_generated=false`, badge "Template draft").
-- The service worker (`public/sw.js`) caches the app shell and GET /api responses network-first, so views already loaded work offline.
+- The service worker caches only public build assets and icons. Mobile analysis requires an active online session.

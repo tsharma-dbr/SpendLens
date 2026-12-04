@@ -13,6 +13,7 @@ import Upload from "@/pages/Upload";
 import Exports from "@/pages/Exports";
 import Capstone from "@/pages/Capstone";
 import Users from "@/pages/Users";
+import MobileAnalysis from "@/pages/MobileAnalysis";
 import Billing from "@/pages/Billing";
 
 // One <Route> per page in src/pages; BrowserRouter already wraps this in main.tsx.
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="/exports" element={<Exports />} />
           <Route path="/capstone" element={<Capstone />} />
           <Route path="/users" element={<Users />} />
+          <Route path="/mobile" element={<MobileAnalysis />} />
           <Route path="/billing" element={<Billing />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

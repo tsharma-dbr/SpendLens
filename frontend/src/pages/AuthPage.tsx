@@ -1,4 +1,4 @@
-import { Navigate } from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
 import { SignIn, SignUp, useAuth } from "@clerk/react";
 import { BarChart3, Leaf, ShieldCheck } from "lucide-react";
 
@@ -10,7 +10,10 @@ const POINTS = [
 
 export default function AuthPage({ mode }: { mode: "sign-in" | "sign-up" }) {
   const { isLoaded, isSignedIn } = useAuth();
-  if (isLoaded && isSignedIn) return <Navigate to="/" replace />;
+  const [params] = useSearchParams();
+  const mobile = params.get("next") === "mobile";
+  const destination = mobile ? "/mobile" : undefined;
+  if (isLoaded && isSignedIn) return <Navigate to={destination ?? "/"} replace />;
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -45,8 +48,8 @@ export default function AuthPage({ mode }: { mode: "sign-in" | "sign-up" }) {
           <p className="font-heading text-lg font-extrabold tracking-tight">SpendLens</p>
         </div>
         {mode === "sign-in"
-          ? <SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" withSignUp />
-          : <SignUp routing="path" path="/sign-up" signInUrl="/sign-in" />}
+          ? <SignIn routing="path" path="/sign-in" signUpUrl={mobile ? "/sign-up?next=mobile" : "/sign-up"} forceRedirectUrl={destination} withSignUp />
+          : <SignUp routing="path" path="/sign-up" signInUrl={mobile ? "/sign-in?next=mobile" : "/sign-in"} forceRedirectUrl={destination} />}
       </main>
     </div>
   );

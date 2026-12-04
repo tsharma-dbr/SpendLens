@@ -13,7 +13,7 @@ load_dotenv(ROOT_DIR / '.env')
 
 # MongoDB connection
 from lib.db import client, ensure_indexes  # noqa: E402
-from routers import advisor, analytics, billing, datasets, exports, users  # noqa: E402
+from routers import advisor, analytics, billing, datasets, exports, mobile, users  # noqa: E402
 from lib.auth import current_member, move_retired_roles  # noqa: E402
 
 try:  # launched as `backend.server`
@@ -60,6 +60,7 @@ api_router.include_router(analytics.router, dependencies=signed_in)
 api_router.include_router(advisor.router, dependencies=signed_in)
 api_router.include_router(exports.router, dependencies=signed_in)
 api_router.include_router(users.router)
+api_router.include_router(mobile.router)
 api_router.include_router(billing.router, dependencies=signed_in)
 api_router.include_router(billing.webhook_router)  # Razorpay signs these; no user session
 

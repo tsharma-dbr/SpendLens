@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { label: "Executive Dashboard", icon: LayoutDashboard, path: "/", testId: "nav-dashboard" },
   { label: "Transactions", icon: Table2, path: "/transactions", testId: "nav-transactions" },
+  { label: "Mobile analysis", icon: SlidersHorizontal, path: "/mobile", testId: "nav-mobile" },
   { label: "Anomaly Radar", icon: AlertTriangle, path: "/anomalies", testId: "nav-anomalies" },
   { label: "Scenario Simulator", icon: SlidersHorizontal, path: "/scenarios", testId: "nav-scenarios" },
   { label: "Advisor Chat", icon: Bot, path: "/advisor", testId: "nav-advisor" },
@@ -268,7 +269,7 @@ export default function AppShell() {
             <div className="ml-auto flex items-center gap-2">
               {!online && (
                 <span className="flex items-center gap-1.5 rounded-md border border-amber-500/30 px-2 py-1 text-[11px] text-amber-300" data-testid="offline-badge">
-                  <WifiOff className="size-3" /> Offline — showing saved data
+                  <WifiOff className="size-3" /> Offline
                 </span>
               )}
               <DatasetSwitcher />
