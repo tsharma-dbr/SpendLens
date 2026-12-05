@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
   AlertTriangle, Award, Bell, Bot, CheckSquare, Database, Download, FileDown, LayoutDashboard, Menu,
-  CreditCard, SlidersHorizontal, Table2, UploadCloud, Users as UsersIcon, WifiOff,
+  CreditCard, Link2, SlidersHorizontal, Table2, UploadCloud, Users as UsersIcon, WifiOff,
 } from "lucide-react";
 import { UserButton } from "@clerk/react";
 import { Button } from "@/components/ui/button";
@@ -32,6 +32,7 @@ const NAV = [
   { label: "Data Upload", icon: UploadCloud, path: "/upload", testId: "nav-upload" },
   { label: "Executive Exports", icon: FileDown, path: "/exports", testId: "nav-exports" },
   { label: "Capstone Pack", icon: Award, path: "/capstone", testId: "nav-capstone" },
+  { label: "Social profiles", icon: Link2, path: "/social-profiles", testId: "nav-social-profiles" },
   { label: "Plan & Billing", icon: CreditCard, path: "/billing", testId: "nav-billing" },
 ];
 const ADMIN_NAV = [{ label: "People & Roles", icon: UsersIcon, path: "/users", testId: "nav-users" }];
@@ -237,7 +238,7 @@ export default function AppShell() {
   return (
     <FiltersProvider>
       <div className="min-h-screen bg-background">
-        <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col border-r border-sidebar-border bg-sidebar lg:flex">
+        <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col overflow-y-auto border-r border-sidebar-border bg-sidebar lg:flex">
           <Brand />
           <NavList />
           <div className="mt-auto space-y-2 p-4">
@@ -253,7 +254,7 @@ export default function AppShell() {
         </aside>
 
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetContent side="left" className="w-[260px] border-sidebar-border bg-sidebar p-0">
+          <SheetContent side="left" className="w-[260px] overflow-y-auto border-sidebar-border bg-sidebar p-0">
             <SheetTitle className="sr-only">Navigation</SheetTitle>
             <Brand />
             <NavList onNavigate={() => setOpen(false)} />

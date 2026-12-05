@@ -21,7 +21,7 @@ from mongomock_motor import AsyncMongoMockClient
 os.environ.setdefault("MONGO_URL", "mongodb://localhost:27017")
 os.environ.setdefault("DB_NAME", "spendlens_test")
 from lib import auth
-from routers import mobile, users
+from routers import mobile, social_profiles, users
 
 clerk = import_module(auth.require_user.__module__)
 key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
@@ -35,6 +35,7 @@ class MemberAccess(unittest.TestCase):
             return patcher.start()
         start(patch.object(auth, "db", self.db))
         start(patch.object(users, "db", self.db))
+        start(patch.object(social_profiles, "db", self.db))
         start(patch.dict(os.environ, {"CLERK_SECRET_KEY": "local-test-only", "ADMIN_EMAIL": "owner@example.com"}))
         signing_keys = start(patch.object(clerk, "_jwks_client"))
         signing_keys.return_value.get_signing_key_from_jwt.return_value = SimpleNamespace(key=key.public_key())
@@ -43,6 +44,7 @@ class MemberAccess(unittest.TestCase):
         app = FastAPI()
         app.include_router(users.router, prefix="/api")
         app.include_router(mobile.router, prefix="/api")
+        app.include_router(social_profiles.router, prefix="/api")
         self.client = TestClient(app)
         self.addCleanup(self.client.close)
 
@@ -131,6 +133,66 @@ class MemberAccess(unittest.TestCase):
     def test_owner_bootstrap(self):
         for uid, role in (("unverified","member"), ("invited_owner","member"), ("owner","admin")):
             self.assertEqual(self.client.get("/api/me", headers=self.session(uid)).json()["role"], role)
+
+    def test_profile_permissions(self):
+        endpoint = "/api/social-profiles"
+        self.assertEqual(self.client.get(endpoint).status_code, 401)
+        for headers, expected in (({}, 401), (self.session("reviewer"), 403)):
+            self.assertEqual(self.client.put(endpoint + "/github", headers=headers,
+                             json={"url": "https://github.com/Example"}).status_code, expected)
+            self.assertEqual(self.client.delete(endpoint + "/github", headers=headers).status_code, expected)
+        rows = self.client.get(endpoint, headers=self.session("reviewer")).json()
+        self.assertEqual({r["platform"]: r["url"] for r in rows if r["url"]}, social_profiles.DEFAULTS)
+
+    def test_profile_edits_persist_and_removal_hides_a_default(self):
+        endpoint = "/api/social-profiles"
+        owner, reader = self.session("owner"), self.session("reviewer")
+        saved = self.client.put(endpoint + "/linkedin", headers=owner,
+                                json={"url": "https://www.linkedin.com/in/analyst/?trk=share"})
+        self.assertEqual(saved.status_code, 200)
+        self.assertEqual(saved.json()["url"], "https://linkedin.com/in/analyst")
+        for _ in range(2):
+            self.assertEqual(self.client.delete(endpoint + "/github", headers=owner).status_code, 200)
+        rows = self.client.get(endpoint, headers=reader).json()
+        urls = {r["platform"]: r["url"] for r in rows}
+        self.assertEqual(urls["linkedin"], saved.json()["url"])
+        self.assertIsNone(urls["github"])
+        with patch.object(social_profiles, "ENV", "other-environment"):
+            rows = self.client.get(endpoint, headers=reader).json()
+            self.assertEqual({r["platform"]: r["url"] for r in rows if r["url"]}, social_profiles.DEFAULTS)
+        self.assertEqual(self.client.put(endpoint + "/github", headers=owner,
+                         json={"url": "https://github.com/Example"}).json()["url"], "https://github.com/Example")
+
+    def test_profile_address_formats(self):
+        examples = {
+            "github": "github.com/Example", "linkedin": "linkedin.com/company/example",
+            "instagram": "instagram.com/example", "facebook": "facebook.com/profile.php?id=12345",
+            "x": "x.com/example", "youtube": "youtube.com/@example", "discord": "discord.com/users/123456789012345678",
+            "slack": "example.slack.com/",
+        }
+        for platform, address in examples.items():
+            with self.subTest(platform=platform):
+                value = "https://" + address
+                res = self.client.put("/api/social-profiles/" + platform, headers=self.session("owner"), json={"url": value})
+                self.assertEqual(res.status_code, 200)
+                self.assertEqual(res.json()["url"], value)
+        for platform, value in (("discord", "https://discord.gg/Example"),
+                                ("slack", "https://app.slack.com/client/T0123/C0456")):
+            res = self.client.put("/api/social-profiles/" + platform, headers=self.session("owner"), json={"url": value})
+            self.assertEqual(res.status_code, 200)
+            self.assertEqual(res.json()["url"], value)
+
+    def test_invalid_profile_leaves_previous_value_intact(self):
+        endpoint = "/api/social-profiles/instagram"
+        owner = self.session("owner")
+        self.client.put(endpoint, headers=owner, json={"url": "https://instagram.com/example"})
+        for url in ("http://instagram.com/example", "https://example.org/example",
+                    "https://instagram.com/", "https://name@instagram.com/example"):
+            self.assertEqual(self.client.put(endpoint, headers=owner, json={"url": url}).status_code, 422)
+        self.assertEqual(self.client.put("/api/social-profiles/unlisted", headers=owner,
+                         json={"url": "https://example.org/example"}).status_code, 404)
+        rows = self.client.get("/api/social-profiles", headers=self.session("reviewer")).json()
+        self.assertEqual(next(r["url"] for r in rows if r["platform"] == "instagram"), "https://instagram.com/example")
 
     def test_environment_isolation(self):
         other = "live" if auth.ENV == "preview" else "preview"

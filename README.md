@@ -136,3 +136,7 @@ See `screenshots/` for the full step-by-step set (32 images).
 ## Member invitations and mobile sign-in
 
 Set up the owner, invite a colleague and run the access tests using the [member access guide](docs/MEMBER_ACCESS.md).
+
+## Social profiles
+
+Open **Social profiles** in the signed-in workspace to find project accounts. Administrators can add or remove links under **Manage links**. See the [social profile guide](docs/SOCIAL_PROFILES.md).
