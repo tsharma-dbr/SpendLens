@@ -1,0 +1,142 @@
+[
+  {
+    "code": "AKGD",
+    "name": "ASCC Alaska Grid",
+    "lbPerMwh": 905.1
+  },
+  {
+    "code": "AKMS",
+    "name": "ASCC Miscellaneous",
+    "lbPerMwh": 522.4
+  },
+  {
+    "code": "AZNM",
+    "name": "WECC Southwest",
+    "lbPerMwh": 706.2
+  },
+  {
+    "code": "CAMX",
+    "name": "WECC California",
+    "lbPerMwh": 430.0
+  },
+  {
+    "code": "ERCT",
+    "name": "ERCOT All",
+    "lbPerMwh": 736.6
+  },
+  {
+    "code": "FRCC",
+    "name": "FRCC All",
+    "lbPerMwh": 784.8
+  },
+  {
+    "code": "HIMS",
+    "name": "HICC Miscellaneous",
+    "lbPerMwh": 1133.3
+  },
+  {
+    "code": "HIOA",
+    "name": "HICC Oahu",
+    "lbPerMwh": 1498.9
+  },
+  {
+    "code": "MROE",
+    "name": "MRO East",
+    "lbPerMwh": 1405.0
+  },
+  {
+    "code": "MROW",
+    "name": "MRO West",
+    "lbPerMwh": 926.6
+  },
+  {
+    "code": "NEWE",
+    "name": "NPCC New England",
+    "lbPerMwh": 543.2
+  },
+  {
+    "code": "NWPP",
+    "name": "WECC Northwest",
+    "lbPerMwh": 635.3
+  },
+  {
+    "code": "NYCW",
+    "name": "NPCC NYC/Westchester",
+    "lbPerMwh": 865.7
+  },
+  {
+    "code": "NYLI",
+    "name": "NPCC Long Island",
+    "lbPerMwh": 1189.3
+  },
+  {
+    "code": "NYUP",
+    "name": "NPCC Upstate NY",
+    "lbPerMwh": 242.8
+  },
+  {
+    "code": "PRMS",
+    "name": "Puerto Rico Miscellaneous",
+    "lbPerMwh": 1548.5
+  },
+  {
+    "code": "RFCE",
+    "name": "RFC East",
+    "lbPerMwh": 599.2
+  },
+  {
+    "code": "RFCM",
+    "name": "RFC Michigan",
+    "lbPerMwh": 976.0
+  },
+  {
+    "code": "RFCW",
+    "name": "RFC West",
+    "lbPerMwh": 916.1
+  },
+  {
+    "code": "RMPA",
+    "name": "WECC Rockies",
+    "lbPerMwh": 1042.5
+  },
+  {
+    "code": "SPNO",
+    "name": "SPP North",
+    "lbPerMwh": 867.7
+  },
+  {
+    "code": "SPSO",
+    "name": "SPP South",
+    "lbPerMwh": 875.6
+  },
+  {
+    "code": "SRMV",
+    "name": "SERC Mississippi Valley",
+    "lbPerMwh": 741.7
+  },
+  {
+    "code": "SRMW",
+    "name": "SERC Midwest",
+    "lbPerMwh": 1248.6
+  },
+  {
+    "code": "SRSO",
+    "name": "SERC South",
+    "lbPerMwh": 846.0
+  },
+  {
+    "code": "SRTV",
+    "name": "SERC Tennessee Valley",
+    "lbPerMwh": 903.3
+  },
+  {
+    "code": "SRVC",
+    "name": "SERC Virginia/Carolina",
+    "lbPerMwh": 596.3
+  },
+  {
+    "code": "US",
+    "name": "U.S. average",
+    "lbPerMwh": 770.9
+  }
+]

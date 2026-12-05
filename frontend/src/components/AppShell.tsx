@@ -22,9 +22,10 @@ import type { Anomaly, DatasetList } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const NAV = [
-  { label: "Executive Dashboard", icon: LayoutDashboard, path: "/", testId: "nav-dashboard" },
+  { label: "Electricity emissions", icon: Database, path: "/", testId: "nav-egrid" },
+  { label: "Spend dashboard", icon: LayoutDashboard, path: "/spend", testId: "nav-dashboard" },
   { label: "Transactions", icon: Table2, path: "/transactions", testId: "nav-transactions" },
-  { label: "Mobile analysis", icon: SlidersHorizontal, path: "/mobile", testId: "nav-mobile" },
+  { label: "Mobile spend analysis", icon: SlidersHorizontal, path: "/mobile/spend", testId: "nav-mobile" },
   { label: "Anomaly Radar", icon: AlertTriangle, path: "/anomalies", testId: "nav-anomalies" },
   { label: "Scenario Simulator", icon: SlidersHorizontal, path: "/scenarios", testId: "nav-scenarios" },
   { label: "Advisor Chat", icon: Bot, path: "/advisor", testId: "nav-advisor" },
@@ -84,7 +85,8 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-function DatasetSwitcher() {
+function DatasetSwitcher({ onGrid }: { onGrid: boolean }) {
+  const navigate = useNavigate();
   const qc = useQueryClient();
   const { data } = useDatasets();
   const ready = data?.items.filter((d) => d.status === "ready") ?? [];
@@ -93,25 +95,25 @@ function DatasetSwitcher() {
     mutationFn: (id: string) => apiPost<DatasetList>("/datasets/active", { dataset_id: id }),
     onSuccess: (res) => {
       qc.setQueryData(["datasets"], res);
+      if (onGrid) navigate("/spend");
       qc.invalidateQueries();
       toast.success(`Switched to ${names[res.active_id ?? ""] ?? "dataset"}`);
     },
     onError: (e) => toast.error(errorMessage(e)),
   });
-  if (!ready.length) {
-    return (
-      <span className="flex items-center gap-2 rounded-md border border-line px-3 py-1.5 text-xs text-muted-foreground" data-testid="dataset-preparing">
-        <span className="size-1.5 rounded-full bg-amber-400 animate-pulse-dot" /> Preparing data…
-      </span>
-    );
+  function chooseDataset(id: string) {
+    if (id === "epa-egrid-2023") navigate("/");
+    else if (id === data?.active_id && onGrid) navigate("/spend");
+    else if (id) switcher.mutate(id);
   }
   return (
-    <Select value={data?.active_id ?? ""} onValueChange={(v: string) => v && switcher.mutate(v)}>
+    <Select value={onGrid ? "epa-egrid-2023" : data?.active_id ?? ""} onValueChange={chooseDataset}>
       <SelectTrigger className="h-8 max-w-[260px] gap-2 border-line bg-panel text-xs" data-testid="dataset-version-selector" aria-label="Dataset version">
         <Database className="size-3.5 text-emerald-glow" />
-        <SelectValue>{(v) => names[v as string] ?? "Select dataset"}</SelectValue>
+        <SelectValue>{(v) => v === "epa-egrid-2023" ? "EPA eGRID2023" : names[v as string] ?? "Select dataset"}</SelectValue>
       </SelectTrigger>
       <SelectContent>
+        <SelectItem value="epa-egrid-2023">EPA eGRID2023 · Electricity emissions</SelectItem>
         {ready.map((d) => (
           <SelectItem key={d.id} value={d.id} data-testid={`dataset-option-${d.id}`}>
             <span className="flex flex-col">
@@ -233,6 +235,7 @@ export default function AppShell() {
   const { standalone, install } = useInstall();
   const online = useOnline();
   const location = useLocation();
+  const onGrid = ["/", "/mobile"].includes(location.pathname.replace(/\/+$/, "") || "/");
   const current = [...NAV, ...ADMIN_NAV].find((n) => (n.path === "/" ? location.pathname === "/" : location.pathname.startsWith(n.path)));
 
   return (
@@ -266,20 +269,20 @@ export default function AppShell() {
             <Button variant="ghost" size="icon-sm" className="lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu" data-testid="mobile-menu-button">
               <Menu className="size-4" />
             </Button>
-            <p className="hidden text-sm font-medium text-muted-foreground md:block" data-testid="topbar-section">{current?.label}</p>
+            <p className="hidden text-sm font-medium text-muted-foreground md:block" data-testid="topbar-section">{onGrid ? "Electricity emissions" : current?.label}</p>
             <div className="ml-auto flex items-center gap-2">
               {!online && (
                 <span className="flex items-center gap-1.5 rounded-md border border-amber-500/30 px-2 py-1 text-[11px] text-amber-300" data-testid="offline-badge">
                   <WifiOff className="size-3" /> Offline
                 </span>
               )}
-              <DatasetSwitcher />
-              <AlertsBell />
+              <DatasetSwitcher onGrid={onGrid} />
+              {!onGrid && <AlertsBell />}
               <UserMenu />
             </div>
           </header>
           <main className="mx-auto max-w-[1440px] px-4 py-6 md:px-8 md:py-8">
-            <SeedBanner />
+            {!onGrid && <SeedBanner />}
             <Outlet />
           </main>
         </div>
