@@ -16,7 +16,7 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 )
 
-// Installable standalone app + offline access to already-loaded dashboards and reports.
+// Install the service worker for public static assets.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => undefined)

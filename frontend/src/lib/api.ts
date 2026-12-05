@@ -33,6 +33,7 @@ async function authHeaders(json: boolean): Promise<Record<string, string>> {
 async function request<T>(method: string, path: string, body?: JsonBody): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {
     method,
+    cache: "no-store",
     headers: await authHeaders(body !== undefined),
     body: body === undefined ? undefined : JSON.stringify(body),
   });

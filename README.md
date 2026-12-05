@@ -1,6 +1,6 @@
 # SpendLens: Business Cost & Sustainability Advisor
 
-SpendLens is the Topic 6 capstone project. It turns large, messy company spend data into cost and carbon KPIs. It flags unusual spend and shows the formula behind each finding. It compares two possible actions for each issue, and lets AI explain findings and draft recommendations, which people then review. It runs in the browser and can also be installed as a desktop or mobile app (PWA), with offline viewing.
+SpendLens is the Topic 6 capstone project. It turns large, messy company spend data into cost and carbon KPIs. It flags unusual spend and shows the formula behind each finding. It compares two possible actions for each issue, and lets AI explain findings and draft recommendations, which people then review. It runs in the browser and can also be installed as a desktop or mobile app (PWA). Mobile analysis requires an online Clerk session.
 
 - **Live app:** https://zenitho.org
 - **Main dataset:** `datasets/Northwind_Group_sample_50030_rows.csv`, with 50,030 transactions from Nov 2024 to Oct 2026 (about $96.0M of spend and 31,359 t CO₂e).
@@ -18,7 +18,7 @@ SpendLens is the Topic 6 capstone project. It turns large, messy company spend d
 | AI advisor | Claude Sonnet 4.5, through the Emergent LLM key. Its answers use only the figures SpendLens has calculated; it explains and drafts but never changes the numbers. |
 | Decisions & actions | People approve, edit or reject each AI draft. Approved items move through Planned → In progress → Done and track savings achieved against the target. Every decision is recorded in an audit log. |
 | Executive exports | Management report (PDF), slide deck (PPTX), KPI workbook (XLSX), dataset CSV, and the capstone overview PDF. |
-| Sign-in & roles | Sign in with Google or email and password, through Clerk. Admins and members share one workspace; deleting data and managing people are admin-only. |
+| Sign-in & roles | Sign in with Google or email and password, through Clerk. Admins invite colleagues as members through People & Roles. Managing people and deleting datasets require an administrator. |
 | Plan & billing | **SpendLens Pro** is a one-time payment that unlocks the AI features and executive exports for the whole workspace. It costs ₹3,999 through **Razorpay** or **Cashfree**, or $49 through **Stripe**, **PayPal** or **Square**. Every payment is confirmed with the provider itself before Pro is applied. Until a gateway is set up, those features stay open to everyone. |
 | Security | Usage limits per person, protection against harmful formulas in spreadsheet exports, upload size and type limits, and safe database searches. |
 
@@ -76,7 +76,7 @@ cp frontend/.env.example frontend/.env    # optional, contains no secrets
 |---|---|---|
 | `MONGO_URL`, `DB_NAME`, `CORS_ORIGINS` | everything | the backend won't start |
 | `CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | sign-in; every workspace route needs a signed-in person | the app shows "sign-in unavailable"; the API answers 503 |
-| `ADMIN_EMAIL` | the first admin | the first person to sign in becomes admin |
+| `ADMIN_EMAIL` | the first admin | new sign-ins receive Member access |
 | `EMERGENT_LLM_KEY` | AI chat, explanations, AI drafts | AI routes answer 503; all numbers still work |
 | `RAZORPAY_*`, `CASHFREE_*`, `STRIPE_API_KEY`, `PAYPAL_*`, `SQUARE_CONNECTION_ID` | SpendLens Pro payments, one gateway per group | that gateway shows "Not set up"; with none set, Pro features stay open to everyone |
 
@@ -132,3 +132,11 @@ The AI model id in `backend/lib/llm.py` (`claude-sonnet-4-5-20250929`) is **no l
 | ![Sign in](screenshots/web_application/18_sign_in.png) | ![Plan & billing](screenshots/web_application/19_plan_and_billing.png) |
 
 See `screenshots/` for the full step-by-step set (32 images).
+
+## Member invitations and mobile sign-in
+
+Set up the owner, invite a colleague and run the access tests using the [member access guide](docs/MEMBER_ACCESS.md).
+
+## Social profiles
+
+Open **Social profiles** in the signed-in workspace to find project accounts. Administrators can add or remove links under **Manage links**. See the [social profile guide](docs/SOCIAL_PROFILES.md).

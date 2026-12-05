@@ -39,7 +39,7 @@ export default function Capstone() {
         description="Ready-to-paste text for the submission form (each section within 50 words), a Project Overview PDF and the sample dataset."
         actions={
           <>
-            <a href="/downloads/SpendLens_Submission_Pack.zip" download className={buttonVariants({ size: "sm" })} data-testid="capstone-download-pack-btn">
+            <a href={apiUrl("/capstone/submission.zip")} download className={buttonVariants({ size: "sm" })} data-testid="capstone-download-pack-btn">
               <Package className="size-3.5" /> Full submission pack (ZIP)
             </a>
             <a href={activeId ? apiUrl("/exports/capstone-overview.pdf") : undefined} download className={cn(buttonVariants({ size: "sm", variant: "outline" }), !activeId && "pointer-events-none opacity-50")} data-testid="capstone-download-pdf-btn">

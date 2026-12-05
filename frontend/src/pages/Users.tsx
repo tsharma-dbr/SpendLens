@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Navigate } from "react-router-dom";
 import { toast } from "sonner";
@@ -5,7 +6,8 @@ import { PageHeader, Panel, ErrorState, Skeleton } from "@/components/common";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { apiGet, apiPatch } from "@/lib/api";
+import { apiGet, apiPatch, apiPost } from "@/lib/api";
+import { Button } from "@/components/ui/button";
 import { useMe } from "@/lib/hooks";
 import { dateTime, errorMessage } from "@/lib/format";
 import type { Member, UserList } from "@/lib/types";
@@ -14,7 +16,14 @@ const LABEL: Record<string, string> = { admin: "Admin", member: "Member" };
 
 export default function Users() {
   const qc = useQueryClient();
-  const { data: me } = useMe();
+  const { data: me, error: meError, refetch: retryMe } = useMe();
+  const [email, setEmail] = useState("");
+  const invite = useMutation({
+    mutationFn: (address: string) => apiPost("/users/invitations", { email: address }),
+    retry: false,
+    onSuccess: () => { setEmail(""); toast.success("Member invitation sent."); },
+    onError: (e) => toast.error(errorMessage(e)),
+  });
   const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["users"],
     queryFn: () => apiGet<UserList>("/users"),
@@ -30,12 +39,27 @@ export default function Users() {
     onError: (e) => toast.error(errorMessage(e)),
   });
 
-  if (me && me.role !== "admin") return <Navigate to="/" replace />;
+  if (meError) return <ErrorState message={errorMessage(meError)} onRetry={() => retryMe()} testId="me-error" />;
+  if (!me) return <Skeleton className="h-40" />;
+  if (me.role !== "admin") return <Navigate to="/" replace />;
 
   return (
     <div>
       <PageHeader eyebrow="Workspace access" title="People & roles"
-        description="Everyone who has signed in to this workspace. Members can use every feature; only admins can delete datasets, clear the advisor chat and change roles." />
+        description="Invite colleagues as members and review the roles of people who have signed in." />
+      <Panel title="Invite a member" subtitle="The recipient gets a personal sign-up link and appears below after their first sign-in." testId="invite-panel">
+        <form className="mb-4 flex flex-wrap items-end gap-3" onSubmit={(event) => {
+          event.preventDefault();
+          if (!invite.isPending && email.trim()) invite.mutate(email.trim());
+        }}>
+          <label className="grid gap-1 text-sm">Email address
+            <input type="email" required maxLength={254} value={email} disabled={invite.isPending}
+              onChange={(event) => setEmail(event.target.value)} autoComplete="off"
+              className="rounded-md border border-line bg-panel px-3 py-2" />
+          </label>
+          <Button type="submit" disabled={invite.isPending}>{invite.isPending ? "Sending…" : "Invite as member"}</Button>
+        </form>
+      </Panel>
       <Panel title="Signed-in people" subtitle={data ? `${data.users.length} people` : undefined} testId="users-panel">
         {isError ? <ErrorState message={errorMessage(error)} onRetry={() => refetch()} testId="users-error" />
           : isLoading || !data ? <Skeleton className="h-40" />
