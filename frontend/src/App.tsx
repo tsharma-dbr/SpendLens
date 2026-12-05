@@ -3,6 +3,7 @@ import AppShell from "@/components/AppShell";
 import ClerkAuthProvider from "@/components/auth/ClerkAuthProvider";
 import RequireAuth from "@/components/auth/RequireAuth";
 import AuthPage from "@/pages/AuthPage";
+import EgridDashboard from "@/pages/EgridDashboard";
 import Dashboard from "@/pages/Dashboard";
 import Transactions from "@/pages/Transactions";
 import Anomalies from "@/pages/Anomalies";
@@ -23,7 +24,9 @@ export default function App() {
         <Route path="/sign-in/*" element={<AuthPage mode="sign-in" />} />
         <Route path="/sign-up/*" element={<AuthPage mode="sign-up" />} />
         <Route element={<RequireAuth><AppShell /></RequireAuth>}>
-          <Route path="/" element={<Dashboard />} />
+          <Route path="/" element={<EgridDashboard />} />
+          <Route path="/mobile" element={<EgridDashboard />} />
+          <Route path="/spend" element={<Dashboard />} />
           <Route path="/transactions" element={<Transactions />} />
           <Route path="/anomalies" element={<Anomalies />} />
           <Route path="/scenarios" element={<Scenarios />} />

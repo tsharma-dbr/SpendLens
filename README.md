@@ -1,5 +1,7 @@
 # SpendLens: Business Cost & Sustainability Advisor
 
+**Primary electricity dataset.** The signed-in home page opens [EPA eGRID2023](docs/EGRID_PRIMARY.md). Open **Spend dashboard** for procurement analysis.
+
 SpendLens is the Topic 6 capstone project. It turns large, messy company spend data into cost and carbon KPIs. It flags unusual spend and shows the formula behind each finding. It compares two possible actions for each issue, and lets AI explain findings and draft recommendations, which people then review. It runs in the browser and can also be installed as a desktop or mobile app (PWA), with offline viewing.
 
 - **Live app:** https://zenitho.org
