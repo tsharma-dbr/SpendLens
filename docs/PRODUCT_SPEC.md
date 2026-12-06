@@ -62,7 +62,7 @@ Web app, installable as a standalone desktop/mobile app (PWA). It turns large co
 - Service worker never caches /api/clerk, /api/__clerk, /api/me, /api/users or /sign-* pages.
 
 ## Submission pack
-- `frontend/public/downloads/SpendLens_Submission_Pack.zip` (built from /tmp/pack scripts, also included in the zip under 07_Technical_Docs). The Capstone page has a "Full submission pack (ZIP)" button; the service worker skips /downloads/.
+- The Capstone page links to the current evaluator ZIP on the submission branch. The executive film opens from `frontend/public/media/SpendLens_Project_Film.mp4` and plays in the browser.
 
 ## Notes
 - If the AI fails, drafts fall back to a deterministic template (`ai_generated=false`, badge "Template draft").

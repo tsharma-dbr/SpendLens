@@ -2,7 +2,7 @@
 
 **Batch 5 submission, Project 06.** The [final report](docs/SpendLens_Final_Report_Live_Verified_2026-12-06.pdf#page=29) gives the submission form on page 29 and checklist on page 30. The project development tools were Emergent.AI and ChatGPT 6.2 Astra.
 
-[Watch the 45-second SpendLens project film](docs/demo/SpendLens_Project_Film.mp4). It follows a sample meter batch from the electricity dashboard through n8n validation to the downloadable emissions report.
+[Watch the SpendLens executive film](docs/demo/SpendLens_Project_Film.mp4). In 40 seconds, a leadership team weighs savings, estimated emissions and payback before deciding whether to renew a contract.
 
 **Primary electricity dataset.** The signed-in home page opens [EPA eGRID2023](docs/EGRID_PRIMARY.md). Open **Spend dashboard** for procurement analysis.
 

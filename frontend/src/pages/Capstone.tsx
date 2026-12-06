@@ -39,7 +39,7 @@ export default function Capstone() {
         description="Ready-to-paste text for the submission form (each section within 50 words), a Project Overview PDF and the sample dataset."
         actions={
           <>
-            <a href="/downloads/SpendLens_Submission_Pack.zip" download className={buttonVariants({ size: "sm" })} data-testid="capstone-download-pack-btn">
+            <a href="https://raw.githubusercontent.com/tsharma-dbr/SpendLens/refs/heads/capstone/member-access-2026-12-04/submissions/Tridip_Sharma_2414517108_SpendLens_Capstone_Evaluator.zip" download className={buttonVariants({ size: "sm" })} data-testid="capstone-download-pack-btn">
               <Package className="size-3.5" /> Full submission pack (ZIP)
             </a>
             <a href={activeId ? apiUrl("/exports/capstone-overview.pdf") : undefined} download className={cn(buttonVariants({ size: "sm", variant: "outline" }), !activeId && "pointer-events-none opacity-50")} data-testid="capstone-download-pdf-btn">
@@ -74,6 +74,11 @@ export default function Capstone() {
 
       <div className="mt-5 grid gap-4 lg:grid-cols-3">
         <Panel title="Demo path" subtitle="Follow this order when presenting" className="lg:col-span-2" testId="capstone-demo-path">
+          <a href={`${import.meta.env.BASE_URL}media/SpendLens_Project_Film.mp4`}
+            className={cn(buttonVariants({ size: "sm", variant: "outline" }), "mb-4")}
+            data-testid="capstone-executive-film">
+            Watch the executive film (40 seconds)
+          </a>
           <ol className="grid gap-3 md:grid-cols-4">
             {DEMO.map((d, i) => (
               <li key={d.step}>
