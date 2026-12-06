@@ -1,0 +1,61 @@
+{
+  "batch_id": "DEMO-2023-09",
+  "records": [
+    {
+      "facility_id": "WEST",
+      "meter_id": "MAIN",
+      "period": "2023-09",
+      "egrid_code": "CAMX",
+      "electricity": 100000,
+      "unit": "kWh"
+    },
+    {
+      "facility_id": "HQ",
+      "meter_id": "MAIN",
+      "period": "2023-09",
+      "egrid_code": "US",
+      "electricity": 100,
+      "unit": "MWh"
+    },
+    {
+      "facility_id": "EAST",
+      "meter_id": "AUX",
+      "period": "2023-09",
+      "egrid_code": "NYUP",
+      "electricity": 0,
+      "unit": "kWh"
+    },
+    {
+      "facility_id": "DEPOT",
+      "meter_id": "MAIN",
+      "period": "2023-09",
+      "egrid_code": "UNKNOWN",
+      "electricity": 12,
+      "unit": "MWh"
+    },
+    {
+      "facility_id": "EAST",
+      "meter_id": "HEAT",
+      "period": "2023-09",
+      "egrid_code": "NYUP",
+      "electricity": -3,
+      "unit": "MWh"
+    },
+    {
+      "facility_id": "HQ",
+      "meter_id": "AUX",
+      "period": "2023-09",
+      "egrid_code": "US",
+      "electricity": 250,
+      "unit": "kWh"
+    },
+    {
+      "facility_id": "HQ",
+      "meter_id": "AUX",
+      "period": "2023-09",
+      "egrid_code": "US",
+      "electricity": 250,
+      "unit": "kWh"
+    }
+  ]
+}

@@ -16,10 +16,14 @@ The bundled verifier targets Windows 10/11 on Intel or AMD x64. For macOS, Linux
 
 Open `Open SpendLens dashboard.html` in a desktop browser. The packaged view runs the project's React electricity component with the 2023 EPA factors entirely on disk. At 100 MWh the U.S. benchmark returns 34.967 tonnes CO₂e and CAMX returns 19.504. The CSV download works offline.
 
+## Run the optional n8n automation
+
+Open `Project Files/n8n_automation/README.md` in the extracted package. Import `SpendLens_eGRID_Meter_Review.json` into n8n to validate monthly meter readings and download a facility-level emissions report. The included example reconciles seven input readings into three accepted rows and four exceptions.
+
 ## Verify the evidence
 
 On Windows x64, double-click `Verify on Windows.cmd`. The Python runtime and both spreadsheet libraries are included. With a local Python 3.10+ installation on macOS or Linux, run `python3 -I -S verify_project.py` in the same folder. A successful run prints `PASS  All offline checks completed.` and writes a JSON result and detailed validation report into a new folder under `Evaluation results`. Each run reads the submitted inputs and executes the checks again.
 
 The fresh extraction passed for all 50,030 synthetic transactions, 23 anomaly records, 24 reconciled months and 28 EPA rates. The original carbon engine and the statistical test were checked against the data, including the reported Spearman coefficient of 0.6235 and circular-shift p value of 0.0417. The offline view also passed in Microsoft Edge with networking disabled. The full hosted workspace uses MongoDB and Clerk. AI and billing integrations need their service credentials.
 
-The SHA-256 of the complete download is `d2d49717c2470b07025ac41fd11e58d66c8ac69a17ba5748e22d67adbfd94a0b`.
+The SHA-256 of the complete download is `8b0b4182cc882bcdc2f694c7a0a9e4a5ff5baa3c4f7e1072ef637c151e066455`.

@@ -83,3 +83,11 @@ are in source/SpendLens-main/README.md. The offline browser view operates
 only on the public EPA data. It neither signs in to nor accesses a workspace.
 
 The packaged runtime and library sources are listed in evaluator/THIRD_PARTY.md.
+
+4. Try the n8n meter-review automation
+
+Open n8n_automation/README.md. Import SpendLens_eGRID_Meter_Review.json into
+n8n and execute the sample. The example's seven readings yield three accepted
+readings, four exceptions and 54.472 tonnes CO2e. The final node returns
+the review as JSON and a downloadable file. The workflow also accepts batches
+from another n8n workflow. This optional exercise requires an n8n workspace.
