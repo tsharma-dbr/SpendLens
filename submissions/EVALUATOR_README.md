@@ -6,9 +6,13 @@ Tridip Sharma · Roll number 2414517108
 
 Extract the complete archive and open `Project Files/START HERE.txt`. The folder includes the capstone source, final report, presentation, data, database, and screenshots.
 
+## Watch the project film
+
+[Watch or download the 45-second SpendLens MP4](SpendLens_Project_Film.mp4?raw=1). The narrated portrait film shows the live electricity comparison, the n8n meter-review workflow, and the result of the included seven-reading batch. The same video is inside the ZIP under `Project Files/SpendLens_Project_Film.mp4`.
+
 ## Technical specifications
 
-The [evaluator start guide](EVALUATOR_START_HERE.txt) is also included at the top of `Project Files/START HERE.txt` inside the ZIP. Allow 100 MB of free disk space. The Windows verifier used 121 MiB of RAM in testing. Allow 256 MiB of available RAM for the verifier in addition to the OS and browser.
+The [evaluator start guide](EVALUATOR_START_HERE.txt) is also included at the top of `Project Files/START HERE.txt` inside the ZIP. Allow 125 MB of free disk space. The Windows verifier used 121 MiB of RAM in testing. Allow 256 MiB of available RAM for the verifier in addition to the OS and browser.
 
 The bundled verifier targets Windows 10/11 on Intel or AMD x64. For macOS, Linux or Windows ARM64, use Python 3.10+ with SQLite support. The offline dashboard requires a JavaScript-enabled desktop browser and was tested in Microsoft Edge. Both evaluation paths run without credentials or internet after download.
 
@@ -26,4 +30,4 @@ On Windows x64, double-click `Verify on Windows.cmd`. The Python runtime and bot
 
 The fresh extraction passed for all 50,030 synthetic transactions, 23 anomaly records, 24 reconciled months and 28 EPA rates. The original carbon engine and the statistical test were checked against the data, including the reported Spearman coefficient of 0.6235 and circular-shift p value of 0.0417. The offline view also passed in Microsoft Edge with networking disabled. The full hosted workspace uses MongoDB and Clerk. AI and billing integrations need their service credentials.
 
-The SHA-256 of the complete download is `8b0b4182cc882bcdc2f694c7a0a9e4a5ff5baa3c4f7e1072ef637c151e066455`.
+The SHA-256 of the complete download is `a9bb22dbea0f5b0a43f82748ce7a771d46df4078b5665307d4737b4980662e5d`.

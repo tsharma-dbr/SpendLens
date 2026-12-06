@@ -3,6 +3,11 @@ Tridip Sharma | Roll number 2414517108
 
 Extract the entire ZIP before opening files. Start in the Project Files folder.
 
+Watch SpendLens_Project_Film.mp4 for a 45-second overview of the project,
+the eGRID2023 comparison and the new n8n meter-review workflow. The film
+includes narration and on-screen captions. It plays offline in a standard
+H.264/AAC-compatible MP4 player.
+
 TECHNICAL SPECIFICATIONS FOR OFFLINE EVALUATION
 
 Dashboard       Use a desktop browser with JavaScript enabled. Microsoft Edge
@@ -19,9 +24,9 @@ Other systems   On macOS, Linux or Windows ARM64, use a local Python 3.10+
                 below use those copies. The recorded verification run was
                 performed on Windows 11 x64.
 
-Free storage    Allow 100 MB for the download, extracted files, temporary
-                working data and one results folder. The ZIP is about 29.1 MB,
-                and its contents are about 47.6 MB before filesystem overhead.
+Free storage    Allow 125 MB for the download, extracted files, temporary
+                working data and one results folder. The ZIP is about 32.1 MB,
+                and its contents are about 50.9 MB before filesystem overhead.
                 The verifier needs a writable temporary and output directory.
 
 Available RAM   Allow 256 MiB for the verifier in addition to the operating
