@@ -1,11 +1,25 @@
-PROJECT DESCRIPTION (43 words)
-SpendLens is a web and installable AI advisor that ingests large company spend files, computes cost and carbon KPIs, flags unusual spend with transparent formulas, compares two alternative actions side by side, and drafts recommendations with a 30-60-90 day roadmap that people approve.
+SpendLens | Batch 5 submission form
 
-PROBLEM / OPPORTUNITY STATEMENT (42 words)
-Companies lose money and miss carbon targets because spend data is large, messy and scattered. In the Northwind sample, 23 issues put $1,673,670 at risk alongside 31,359 tonnes CO₂e. Finance and sustainability teams need one trustworthy view turning raw data into decisions.
+1. Learner name (for certificate)
+Tridip Sharma
 
-AI TOOLS USED (43 words)
-Claude Sonnet 4.5 (via Emergent LLM key) explains anomalies, answers plain-English questions grounded in computed figures, and drafts business cases and roadmaps. Deterministic Python and MongoDB analytics calculate every number; humans approve, edit or reject each AI draft, with a full audit log.
+2. Roll number
+2414517108
 
-OUTCOMES AND BENEFITS (34 words)
-Identified $1,673,670 in recoverable spend and 475 tonnes CO₂e reduction opportunities across 50,030 transactions in seconds. Teams get faster spend reviews, transparent scenario comparisons, tracked savings delivery, and board-ready PDF, PowerPoint and Excel outputs.
+3. Name of the project
+Project 06 — Business Cost and Sustainability Advisor. Application: SpendLens.
+
+4. Description of the project (50 words)
+SpendLens helps finance and sustainability teams review spending and electricity emissions together. Analysts can explore synthetic transactions, inspect unusual vendor charges, compare two responses and record a recommendation for human review. A separate calculator applies EPA eGRID2023 rates to purchased electricity. An optional n8n workflow checks meter readings before reporting.
+
+5. Problem / opportunity statement (50 words)
+Finance teams can see a rising supplier bill without knowing what changed or which response to pursue. Sustainability teams need the grid region and electricity consumed to estimate emissions consistently. Fragmented spreadsheets make both reviews harder. SpendLens brings the evidence together so analysts can explain assumptions and managers can act.
+
+6. AI tools / applications used
+Emergent.AI and ChatGPT 6.2 Astra
+
+7. Potential outcomes / benefits (50 words)
+Managers could identify unusual spending sooner, compare savings against carbon impacts and assign corrective actions. Facilities teams could estimate purchased electricity emissions consistently and resolve rejected meter readings before reporting. A pilot could measure time to review each anomaly and the percentage of flagged readings resolved before the reporting deadline.
+
+8. Access to the project files / data
+Extract the submission ZIP and open Tridip_Sharma_2414517108 / Project Files / START HERE.txt. The dashboard, data and verifier run locally without credentials. The folder also contains the source and environment templates for the hosted edition.

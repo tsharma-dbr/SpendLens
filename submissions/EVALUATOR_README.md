@@ -6,6 +6,10 @@ Tridip Sharma · Roll number 2414517108
 
 Extract the complete archive and open `Project Files/START HERE.txt`. The folder includes the capstone source, final report, presentation, data, database, and screenshots.
 
+## Batch 5 submission form
+
+Project 06 is Business Cost and Sustainability Advisor. The [final report](SpendLens_Final_Report_Live_Verified_2026-12-06.pdf) contains the submission form on page 29 and evaluator checklist on page 30. The [three-page overview](Project_Overview.pdf) and full ZIP include the new ERCT screenshot.
+
 ## Watch the project film
 
 [Watch or download the 45-second SpendLens MP4](SpendLens_Project_Film.mp4?raw=1). The narrated portrait film shows the live electricity comparison, the n8n meter-review workflow, and the result of the included seven-reading batch. The same video is inside the ZIP under `Project Files/SpendLens_Project_Film.mp4`.
@@ -30,4 +34,4 @@ On Windows x64, double-click `Verify on Windows.cmd`. The Python runtime and bot
 
 The fresh extraction passed for all 50,030 synthetic transactions, 23 anomaly records, 24 reconciled months and 28 EPA rates. The original carbon engine and the statistical test were checked against the data, including the reported Spearman coefficient of 0.6235 and circular-shift p value of 0.0417. The offline view also passed in Microsoft Edge with networking disabled. The full hosted workspace uses MongoDB and Clerk. AI and billing integrations need their service credentials.
 
-The SHA-256 of the complete download is `a9bb22dbea0f5b0a43f82748ce7a771d46df4078b5665307d4737b4980662e5d`.
+The SHA-256 of the complete download is `61cff43bea018ddfecedf3bc9def3c60be5ea2b21d3ec42696a46fa493275d77`.

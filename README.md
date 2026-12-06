@@ -1,5 +1,7 @@
 # SpendLens: Business Cost & Sustainability Advisor
 
+**Batch 5 submission, Project 06.** The [final report](submissions/SpendLens_Final_Report_Live_Verified_2026-12-06.pdf#page=29) gives the submission form on page 29 and checklist on page 30. The project development tools were Emergent.AI and ChatGPT 6.2 Astra.
+
 **Primary electricity dataset.** The signed-in home page opens [EPA eGRID2023](docs/EGRID_PRIMARY.md). Open **Spend dashboard** for procurement analysis.
 
 SpendLens is the Topic 6 capstone project. It turns large, messy company spend data into cost and carbon KPIs. It flags unusual spend and shows the formula behind each finding. It compares two possible actions for each issue, and lets AI explain findings and draft recommendations, which people then review. It runs in the browser and can also be installed as a desktop or mobile app (PWA). Mobile analysis requires an online Clerk session.
