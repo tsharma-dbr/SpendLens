@@ -34,4 +34,4 @@ On Windows x64, double-click `Verify on Windows.cmd`. The Python runtime and bot
 
 The fresh extraction passed for all 50,030 synthetic transactions, 23 anomaly records, 24 reconciled months and 28 EPA rates. The original carbon engine and the statistical test were checked against the data, including the reported Spearman coefficient of 0.6235 and circular-shift p value of 0.0417. The offline view also passed in Microsoft Edge with networking disabled. The full hosted workspace uses MongoDB and Clerk. AI and billing integrations need their service credentials.
 
-The SHA-256 of the complete download is `f203f16de5f4d243552f014587d411b907e22173e1440d4261fed31e0fcf938d`.
+The SHA-256 of the complete download is `0536bf698a7aed3b8094abeb672b73921020b526fdd910a253faa43d7d0c1ea5`.

@@ -16,7 +16,7 @@ SpendLens helps finance and sustainability teams review spending and electricity
 Finance teams can see a rising supplier bill without knowing what changed or which response to pursue. Sustainability teams need the grid region and electricity consumed to estimate emissions consistently. Fragmented spreadsheets make both reviews harder. SpendLens brings the evidence together so analysts can explain assumptions and managers can act.
 
 6. AI tools / applications used
-Emergent.AI and ChatGPT 6.2 Astra
+Emergent AI and ChatGPT 6.2 Astra
 
 7. Potential outcomes / benefits (50 words)
 Managers could identify unusual spending sooner, compare savings against carbon impacts and assign corrective actions. Facilities teams could estimate purchased electricity emissions consistently and resolve rejected meter readings before reporting. A pilot could measure time to review each anomaly and the percentage of flagged readings resolved before the reporting deadline.
