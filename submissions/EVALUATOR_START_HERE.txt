@@ -1,0 +1,85 @@
+SpendLens capstone evaluation
+Tridip Sharma | Roll number 2414517108
+
+Extract the entire ZIP before opening files. Start in the Project Files folder.
+
+TECHNICAL SPECIFICATIONS FOR OFFLINE EVALUATION
+
+Dashboard       Use a desktop browser with JavaScript enabled. Microsoft Edge
+                was tested on Windows 11 with networking disabled. Open the
+                HTML file directly from disk.
+
+Windows checks  Use Windows 10 or 11 on an Intel or AMD x64 PC. Python 3.14.5,
+                SQLite support and the spreadsheet libraries are bundled.
+                Double-click "Verify on Windows.cmd".
+
+Other systems   On macOS, Linux or Windows ARM64, use a local Python 3.10+
+                interpreter for your architecture with the sqlite3 module.
+                The ZIP includes both spreadsheet libraries. The commands
+                below use those copies. The recorded verification run was
+                performed on Windows 11 x64.
+
+Free storage    Allow 100 MB for the download, extracted files, temporary
+                working data and one results folder. The ZIP is about 29.1 MB,
+                and its contents are about 47.6 MB before filesystem overhead.
+                The verifier needs a writable temporary and output directory.
+
+Available RAM   Allow 256 MiB for the verifier in addition to the operating
+                system and any open browser. The measured peak working set
+                was 121 MiB on Windows 11 x64. The 256 MiB figure provides
+                headroom and is a planning recommendation.
+
+Access          After download, the dashboard and verifier run offline.
+                No username, password, API key or database server is required.
+                For the separate hosted multi-user workspace, see section 3.
+
+1. Try the electricity dashboard
+
+Open "Open SpendLens dashboard.html" in a current desktop browser. This local
+page runs the project's React electricity component with the bundled EPA
+eGRID2023 factors. It opens directly from disk and works without an account,
+internet connection, database server or software installation.
+
+Choose U.S. average and enter 100 MWh. The output is 34.967 metric tonnes
+CO2e. Select CAMX with the same consumption to obtain 19.504. Try zero, a
+negative number or a blank field. The table lists all 27 subregions. The
+download link exports the bundled CSV. Page 28 of Final_Report.pdf shows the
+same two positive cases on the signed-in production site.
+
+2. Independently verify the project data, code and report outputs
+
+Windows 10/11 on an x64 PC: double-click "Verify on Windows.cmd". The package
+includes the Python runtime, the spreadsheet reader and its dependency.
+
+macOS, Linux or other Windows architectures: with Python 3.10+ and standard
+SQLite support installed, run this command from Project Files:
+
+    python3 -I -S verify_project.py
+
+Windows users with their own Python can use "python" in place of "python3".
+The check requires no pip install, account, network, MongoDB or API key.
+For a read-only submission folder, add --output followed by a writable path.
+Each run creates a fresh directory under "Evaluation results" by default.
+
+The final line reads "PASS  All offline checks completed." Success returns
+exit code 0. A failure returns a nonzero exit code. Open VERIFICATION_RESULT.json
+and DATASET_VALIDATION_REPORT.md in the new results directory to inspect the
+computed outputs. Files in data_validation/ record the earlier project review.
+
+The checks hash the submission files and run the original backend carbon
+and scope functions against all 50,030 synthetic ledger rows, allowing the
+one-centesimal-kg rounding difference used for stored transaction values.
+They reconcile the exported workbook, 23 anomaly records, 24 monthly totals
+and the circular-shift rank test. They compare the EPA CSV, web data and SQLite
+tables and run the project's messy-input and reference workflow checks.
+
+3. Review the rest of the submission
+
+Final_Report.pdf, Project_Demo.pptx, screenshots/, source/ and n8n_reference/
+contain the report, presentation, evidence, working code and workflow model.
+The full multi-user workspace uses MongoDB and Clerk. The AI advisor and
+payments use their respective service credentials. Their setup instructions
+are in source/SpendLens-main/README.md. The offline browser view operates
+only on the public EPA data. It neither signs in to nor accesses a workspace.
+
+The packaged runtime and library sources are listed in evaluator/THIRD_PARTY.md.
