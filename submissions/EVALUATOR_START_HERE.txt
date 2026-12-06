@@ -8,10 +8,11 @@ lists the four checklist items and shows the offline dashboard test.
 Project 06 is Business Cost and Sustainability Advisor. Project_Overview.pdf
 provides the three-page summary.
 
-Watch SpendLens_Project_Film.mp4 for a 45-second overview of the project,
-the eGRID2023 comparison and the new n8n meter-review workflow. The film
-includes narration and on-screen captions. It plays offline in a standard
-H.264/AAC-compatible MP4 player.
+Watch SpendLens_Project_Film.mp4 for the 40-second executive film,
+"Where would you start?" A contract renewal illustrates the choice between
+reclaiming unused licences and negotiating new terms. The film has English
+narration, on-screen captions and illustrative SpendLens screens. Open it
+directly or choose "Watch the executive film" in the offline dashboard.
 
 TECHNICAL SPECIFICATIONS FOR OFFLINE EVALUATION
 
@@ -29,9 +30,9 @@ Other systems   On macOS, Linux or Windows ARM64, use a local Python 3.10+
                 below use those copies. The recorded verification run was
                 performed on Windows 11 x64.
 
-Free storage    Allow 125 MB for the download, extracted files, temporary
-                working data and one results folder. The ZIP is under 34 MB,
-                and the extracted files occupy under 54 MB before filesystem overhead.
+Free storage    Allow 160 MB for the download, extracted files, temporary
+                working data and one results folder. The ZIP is under 42 MB,
+                and the extracted files occupy under 61 MB before filesystem overhead.
                 The verifier needs a writable temporary and output directory.
 
 Available RAM   Allow 256 MiB for the verifier in addition to the operating

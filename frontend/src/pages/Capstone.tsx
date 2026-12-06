@@ -74,6 +74,11 @@ export default function Capstone() {
 
       <div className="mt-5 grid gap-4 lg:grid-cols-3">
         <Panel title="Demo path" subtitle="Follow this order when presenting" className="lg:col-span-2" testId="capstone-demo-path">
+          <a href={`${import.meta.env.BASE_URL}media/SpendLens_Project_Film.mp4`}
+            className={cn(buttonVariants({ size: "sm", variant: "outline" }), "mb-4")}
+            data-testid="capstone-executive-film">
+            Watch the executive film (40 seconds)
+          </a>
           <ol className="grid gap-3 md:grid-cols-4">
             {DEMO.map((d, i) => (
               <li key={d.step}>

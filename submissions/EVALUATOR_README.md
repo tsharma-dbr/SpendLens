@@ -12,11 +12,11 @@ Project 06 is Business Cost and Sustainability Advisor. The [final report](Spend
 
 ## Watch the project film
 
-[Watch or download the 45-second SpendLens MP4](SpendLens_Project_Film.mp4?raw=1). The narrated portrait film shows the live electricity comparison, the n8n meter-review workflow, and the result of the included seven-reading batch. The same video is inside the ZIP under `Project Files/SpendLens_Project_Film.mp4`.
+[Watch the SpendLens executive film](SpendLens_Project_Film.mp4?raw=1). In 40 seconds, a leadership team weighs savings, estimated emissions and payback before deciding whether to renew a contract. The film plays offline from the dashboard or from `Project Files/SpendLens_Project_Film.mp4`.
 
 ## Technical specifications
 
-The [evaluator start guide](EVALUATOR_START_HERE.txt) is also included at the top of `Project Files/START HERE.txt` inside the ZIP. Allow 125 MB of free disk space. The Windows verifier used 121 MiB of RAM in testing. Allow 256 MiB of available RAM for the verifier in addition to the OS and browser.
+The [evaluator start guide](EVALUATOR_START_HERE.txt) is also included at the top of `Project Files/START HERE.txt` inside the ZIP. Allow 160 MB of free disk space. The Windows verifier used 121 MiB of RAM in testing. Allow 256 MiB of available RAM for the verifier in addition to the OS and browser.
 
 The bundled verifier targets Windows 10/11 on Intel or AMD x64. For macOS, Linux or Windows ARM64, use Python 3.10+ with SQLite support. The offline dashboard requires a JavaScript-enabled desktop browser and was tested in Microsoft Edge. Both evaluation paths run without credentials or internet after download.
 
@@ -34,4 +34,4 @@ On Windows x64, double-click `Verify on Windows.cmd`. The Python runtime and bot
 
 The fresh extraction passed for all 50,030 synthetic transactions, 23 anomaly records, 24 reconciled months and 28 EPA rates. The original carbon engine and the statistical test were checked against the data, including the reported Spearman coefficient of 0.6235 and circular-shift p value of 0.0417. The offline view also passed in Microsoft Edge with networking disabled. The full hosted workspace uses MongoDB and Clerk. AI and billing integrations need their service credentials.
 
-The SHA-256 of the complete download is `61cff43bea018ddfecedf3bc9def3c60be5ea2b21d3ec42696a46fa493275d77`.
+The SHA-256 of the complete download is `f203f16de5f4d243552f014587d411b907e22173e1440d4261fed31e0fcf938d`.
