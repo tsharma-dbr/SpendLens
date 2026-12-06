@@ -1,0 +1,277 @@
+{
+  "name": "SpendLens | Meter validation and Scope 2 emissions",
+  "nodes": [
+    {
+      "id": "50eeabe2-06fa-5fff-a3d3-765310e64616",
+      "name": "Run sample batch",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        225
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "f6fb0166-5800-5f29-9ccb-7e54b0ad259b",
+      "name": "Build example readings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        225
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: {\n  \"batch_id\": \"DEMO-2023-09\",\n  \"records\": [\n    {\n      \"facility_id\": \"WEST\",\n      \"meter_id\": \"MAIN\",\n      \"period\": \"2023-09\",\n      \"egrid_code\": \"CAMX\",\n      \"electricity\": 100000,\n      \"unit\": \"kWh\"\n    },\n    {\n      \"facility_id\": \"HQ\",\n      \"meter_id\": \"MAIN\",\n      \"period\": \"2023-09\",\n      \"egrid_code\": \"US\",\n      \"electricity\": 100,\n      \"unit\": \"MWh\"\n    },\n    {\n      \"facility_id\": \"EAST\",\n      \"meter_id\": \"AUX\",\n      \"period\": \"2023-09\",\n      \"egrid_code\": \"NYUP\",\n      \"electricity\": 0,\n      \"unit\": \"kWh\"\n    },\n    {\n      \"facility_id\": \"DEPOT\",\n      \"meter_id\": \"MAIN\",\n      \"period\": \"2023-09\",\n      \"egrid_code\": \"UNKNOWN\",\n      \"electricity\": 12,\n      \"unit\": \"MWh\"\n    },\n    {\n      \"facility_id\": \"EAST\",\n      \"meter_id\": \"HEAT\",\n      \"period\": \"2023-09\",\n      \"egrid_code\": \"NYUP\",\n      \"electricity\": -3,\n      \"unit\": \"MWh\"\n    },\n    {\n      \"facility_id\": \"HQ\",\n      \"meter_id\": \"AUX\",\n      \"period\": \"2023-09\",\n      \"egrid_code\": \"US\",\n      \"electricity\": 250,\n      \"unit\": \"kWh\"\n    },\n    {\n      \"facility_id\": \"HQ\",\n      \"meter_id\": \"AUX\",\n      \"period\": \"2023-09\",\n      \"egrid_code\": \"US\",\n      \"electricity\": 250,\n      \"unit\": \"kWh\"\n    }\n  ]\n} }];"
+      }
+    },
+    {
+      "id": "8f3508c6-f1c8-57f7-a5f0-3b59a2c1f414",
+      "name": "Receive meter batch",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        440
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "ca344031-9809-5ea6-8cba-cf8d561c634b",
+      "name": "Load EPA factors and check batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        495,
+        320
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\nif (items.length !== 1) throw new Error('Send one n8n item containing batch_id and records.');\nconst source = items[0].json;\nif (typeof source.batch_id !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(source.batch_id)) {\n  throw new Error('Invalid batch_id. Use 1 to 80 letters, numbers, periods, underscores or hyphens.');\n}\nif (!Array.isArray(source.records)) throw new Error('records must be an array.');\nif (source.records.length > 5000) throw new Error('Split inputs above 5,000 readings into batches. Keep matching meter-month keys together.');\nconst factors = [\n  {\n    \"code\": \"AKGD\",\n    \"name\": \"ASCC Alaska Grid\",\n    \"lbPerMwh\": 905.1\n  },\n  {\n    \"code\": \"AKMS\",\n    \"name\": \"ASCC Miscellaneous\",\n    \"lbPerMwh\": 522.4\n  },\n  {\n    \"code\": \"AZNM\",\n    \"name\": \"WECC Southwest\",\n    \"lbPerMwh\": 706.2\n  },\n  {\n    \"code\": \"CAMX\",\n    \"name\": \"WECC California\",\n    \"lbPerMwh\": 430.0\n  },\n  {\n    \"code\": \"ERCT\",\n    \"name\": \"ERCOT All\",\n    \"lbPerMwh\": 736.6\n  },\n  {\n    \"code\": \"FRCC\",\n    \"name\": \"FRCC All\",\n    \"lbPerMwh\": 784.8\n  },\n  {\n    \"code\": \"HIMS\",\n    \"name\": \"HICC Miscellaneous\",\n    \"lbPerMwh\": 1133.3\n  },\n  {\n    \"code\": \"HIOA\",\n    \"name\": \"HICC Oahu\",\n    \"lbPerMwh\": 1498.9\n  },\n  {\n    \"code\": \"MROE\",\n    \"name\": \"MRO East\",\n    \"lbPerMwh\": 1405.0\n  },\n  {\n    \"code\": \"MROW\",\n    \"name\": \"MRO West\",\n    \"lbPerMwh\": 926.6\n  },\n  {\n    \"code\": \"NEWE\",\n    \"name\": \"NPCC New England\",\n    \"lbPerMwh\": 543.2\n  },\n  {\n    \"code\": \"NWPP\",\n    \"name\": \"WECC Northwest\",\n    \"lbPerMwh\": 635.3\n  },\n  {\n    \"code\": \"NYCW\",\n    \"name\": \"NPCC NYC/Westchester\",\n    \"lbPerMwh\": 865.7\n  },\n  {\n    \"code\": \"NYLI\",\n    \"name\": \"NPCC Long Island\",\n    \"lbPerMwh\": 1189.3\n  },\n  {\n    \"code\": \"NYUP\",\n    \"name\": \"NPCC Upstate NY\",\n    \"lbPerMwh\": 242.8\n  },\n  {\n    \"code\": \"PRMS\",\n    \"name\": \"Puerto Rico Miscellaneous\",\n    \"lbPerMwh\": 1548.5\n  },\n  {\n    \"code\": \"RFCE\",\n    \"name\": \"RFC East\",\n    \"lbPerMwh\": 599.2\n  },\n  {\n    \"code\": \"RFCM\",\n    \"name\": \"RFC Michigan\",\n    \"lbPerMwh\": 976.0\n  },\n  {\n    \"code\": \"RFCW\",\n    \"name\": \"RFC West\",\n    \"lbPerMwh\": 916.1\n  },\n  {\n    \"code\": \"RMPA\",\n    \"name\": \"WECC Rockies\",\n    \"lbPerMwh\": 1042.5\n  },\n  {\n    \"code\": \"SPNO\",\n    \"name\": \"SPP North\",\n    \"lbPerMwh\": 867.7\n  },\n  {\n    \"code\": \"SPSO\",\n    \"name\": \"SPP South\",\n    \"lbPerMwh\": 875.6\n  },\n  {\n    \"code\": \"SRMV\",\n    \"name\": \"SERC Mississippi Valley\",\n    \"lbPerMwh\": 741.7\n  },\n  {\n    \"code\": \"SRMW\",\n    \"name\": \"SERC Midwest\",\n    \"lbPerMwh\": 1248.6\n  },\n  {\n    \"code\": \"SRSO\",\n    \"name\": \"SERC South\",\n    \"lbPerMwh\": 846.0\n  },\n  {\n    \"code\": \"SRTV\",\n    \"name\": \"SERC Tennessee Valley\",\n    \"lbPerMwh\": 903.3\n  },\n  {\n    \"code\": \"SRVC\",\n    \"name\": \"SERC Virginia/Carolina\",\n    \"lbPerMwh\": 596.3\n  },\n  {\n    \"code\": \"US\",\n    \"name\": \"U.S. average\",\n    \"lbPerMwh\": 770.9\n  }\n];\nreturn [{ json: { batch: { batch_id: source.batch_id, records: source.records }, factors } }];"
+      }
+    },
+    {
+      "id": "6840d25e-abde-51f7-ae0a-40209c0257d5",
+      "name": "Validate and quarantine",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        740,
+        320
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const { batch, factors } = $input.first().json;\nconst supportedRegions = new Set(factors.map(f => f.code));\nconst counts = new Map();\n\nfunction id(value) {\n  if (typeof value !== 'string') return null;\n  const text = value.trim().toUpperCase();\n  return /^[A-Z0-9][A-Z0-9._-]{0,79}$/.test(text) ? text : null;\n}\n\nfunction quantity(value) {\n  if (typeof value === 'string') {\n    const text = value.trim();\n    if (!/^(?:\\d+(?:\\.\\d+)?|\\.\\d+)$/.test(text)) return null;\n    value = Number(text);\n    if (value === 0 && /[1-9]/.test(text)) return null;\n  }\n  if (typeof value !== 'number') return null;\n  const number = value;\n  return Number.isFinite(number) && number >= 0 && number <= Number.MAX_SAFE_INTEGER ? number : null;\n}\n\nconst readings = batch.records.map((raw, index) => {\n  const row = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};\n  const reasons = [];\n  const facility = id(row.facility_id);\n  const meter = id(row.meter_id);\n  const period = typeof row.period === 'string' ? row.period.trim() : '';\n  const validMonth = /^\\d{4}-(0[1-9]|1[0-2])$/.test(period);\n  const region = id(row.egrid_code);\n  const unit = typeof row.unit === 'string' ? row.unit.trim().toUpperCase() : '';\n  const value = quantity(row.electricity);\n  if (!facility) reasons.push('INVALID_FACILITY_ID');\n  if (!meter) reasons.push('INVALID_METER_ID');\n  if (!validMonth) reasons.push('INVALID_MONTH');\n  if (!supportedRegions.has(region)) reasons.push('UNKNOWN_GRID');\n  if (unit !== 'MWH' && unit !== 'KWH') reasons.push('UNSUPPORTED_UNIT');\n  if (value === null) reasons.push('INVALID_ELECTRICITY');\n  const key = facility && meter && validMonth ? JSON.stringify([facility, meter, period]) : null;\n  if (key) counts.set(key, (counts.get(key) || 0) + 1);\n  return { source_row: index + 1, facility_id: facility, meter_id: meter, period, egrid_code: region,\n    unit, value, key, reasons };\n});\n\nconst accepted = [];\nconst exceptions = [];\nfor (const row of readings) {\n  if (row.key && counts.get(row.key) > 1) row.reasons.push('DUPLICATE_METER_MONTH');\n  const { source_row, facility_id, meter_id, period, egrid_code } = row;\n  const identity = { source_row, facility_id, meter_id, period, egrid_code };\n  if (row.reasons.length) {\n    exceptions.push({ ...identity, reasons: row.reasons });\n  } else {\n    accepted.push({ ...identity, submitted_electricity: row.value, submitted_unit: row.unit,\n      electricity_mwh: row.unit === 'KWH' ? row.value / 1000 : row.value });\n  }\n}\nreturn [{ json: { batch_id: batch.batch_id, input_count: readings.length, factors, accepted, exceptions } }];"
+      }
+    },
+    {
+      "id": "de2a7e2a-87ce-5309-9610-84599ec185f5",
+      "name": "Calculate Scope 2 emissions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        980,
+        320
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const { batch_id, input_count, factors, accepted, exceptions } = $input.first().json;\nconst rateByCode = new Map(factors.map(f => [f.code, f]));\nconst calculated = accepted.map(row => {\n  const factor = rateByCode.get(row.egrid_code);\n  const tonnes = row.electricity_mwh * factor.lbPerMwh * 0.45359237 / 1000;\n  return { ...row, region_name: factor.name, factor_lb_co2e_per_mwh: factor.lbPerMwh,\n    national_benchmark_used: factor.code === 'US', tonnes_co2e: tonnes };\n});\nreturn [{ json: { batch_id, input_count, calculated, exceptions } }];"
+      }
+    },
+    {
+      "id": "038a70bf-7141-5f47-b768-d6414dd438c3",
+      "name": "Build review report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1220,
+        320
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const { batch_id, input_count, calculated, exceptions } = $input.first().json;\nconst round = (value, digits) => Number(value.toFixed(digits));\nfunction totals(rows) {\n  let electricity = 0;\n  let tonnes = 0;\n  for (const row of rows) {\n    electricity += row.electricity_mwh;\n    tonnes += row.tonnes_co2e;\n  }\n  return { readings: rows.length, electricity_mwh: round(electricity, 9), tonnes_co2e: round(tonnes, 3) };\n}\nfunction grouped(field) {\n  const buckets = new Map();\n  for (const row of calculated) {\n    if (!buckets.has(row[field])) buckets.set(row[field], []);\n    buckets.get(row[field]).push(row);\n  }\n  return [...buckets.keys()].sort().map(key => ({ [field]: key, ...totals(buckets.get(key)) }));\n}\nlet status = 'complete';\nif (!input_count) status = 'empty_batch';\nelse if (!calculated.length) status = 'no_valid_readings';\nelse if (exceptions.length) status = 'review_required';\nreturn [{ json: {\n  schema_version: '1.0', batch_id, status,\n  coverage: { received: input_count, accepted: calculated.length, quarantined: exceptions.length,\n    national_benchmark_readings: calculated.filter(row => row.national_benchmark_used).length },\n  accepted_totals: totals(calculated), by_facility: grouped('facility_id'), by_month: grouped('period'),\n  basis: { dataset: 'U.S. EPA eGRID2023', revision: 'Summary Tables, Revision 2, Table 1',\n    factor_year: 2023, factor_precision_lb_per_mwh: 0.1, scope: 'Location-based Scope 2, U.S. purchased electricity',\n    source_url: 'https://www.epa.gov/system/files/documents/2025-06/summary_tables_rev2.pdf#page=2',\n    formula: 'MWh x lb CO2e/MWh x 0.45359237 / 1000', totals_policy: 'Accepted rows only; sum before rounding' },\n  readings: calculated.map(row => ({ ...row, tonnes_co2e: round(row.tonnes_co2e, 6) })),\n  exceptions\n} }];"
+      }
+    },
+    {
+      "id": "4705d85a-4306-55f9-8bd0-7228b3105d99",
+      "name": "Export JSON report",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1460,
+        320
+      ],
+      "parameters": {
+        "operation": "toJson",
+        "mode": "each",
+        "binaryPropertyName": "report",
+        "options": {
+          "format": true,
+          "fileName": "={{ 'SpendLens_' + $json.batch_id + '_Scope2.json' }}"
+        }
+      }
+    },
+    {
+      "id": "cf2cf52a-c742-58b9-a42e-23d1a77637d2",
+      "name": "Return report and attachment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1700,
+        320
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const attachment = $input.first().binary;\nif (!attachment || !attachment.report) throw new Error('The report file was not generated.');\nreturn [{ json: $('Build review report').first().json, binary: attachment, pairedItem: { item: 0 } }];"
+      }
+    },
+    {
+      "id": "952b37e9-80a4-574d-bd98-127b977d2436",
+      "name": "Intake guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        15
+      ],
+      "parameters": {
+        "width": 485,
+        "height": 150,
+        "color": 5,
+        "content": "## Meter readings\nRun the built-in example, or pass one monthly meter batch from another workflow. Each reading needs a facility, meter, month, grid, quantity and unit."
+      }
+    },
+    {
+      "id": "39e640a0-d916-57d1-aff7-a6d22798296c",
+      "name": "Calculation guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        475,
+        15
+      ],
+      "parameters": {
+        "width": 640,
+        "height": 150,
+        "color": 4,
+        "content": "## Electricity and data quality\nApply 28 pinned EPA eGRID2023 factors. Invalid rows and all copies of a duplicate meter-month go to the exception list. Only accepted readings contribute to emissions."
+      }
+    },
+    {
+      "id": "89b1fa72-3014-571d-9779-563cca24c204",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1190,
+        15
+      ],
+      "parameters": {
+        "width": 700,
+        "height": 150,
+        "color": 6,
+        "content": "## Review the output\nOpen the final node for coverage, facility and monthly totals, row-level evidence and exceptions. Its Binary tab contains the downloadable JSON report."
+      }
+    }
+  ],
+  "connections": {
+    "Run sample batch": {
+      "main": [
+        [
+          {
+            "node": "Build example readings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build example readings": {
+      "main": [
+        [
+          {
+            "node": "Load EPA factors and check batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive meter batch": {
+      "main": [
+        [
+          {
+            "node": "Load EPA factors and check batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load EPA factors and check batch": {
+      "main": [
+        [
+          {
+            "node": "Validate and quarantine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and quarantine": {
+      "main": [
+        [
+          {
+            "node": "Calculate Scope 2 emissions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Scope 2 emissions": {
+      "main": [
+        [
+          {
+            "node": "Build review report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build review report": {
+      "main": [
+        [
+          {
+            "node": "Export JSON report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Export JSON report": {
+      "main": [
+        [
+          {
+            "node": "Return report and attachment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {},
+  "tags": []
+}
